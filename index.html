@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quind · Ingeniería de datos, software, DevOps y calidad</title>
+<meta name="description" content="Quind es una firma colombiana de ingeniería de datos, software, DevOps y calidad para operaciones reguladas y de alto volumen de datos.">
+<meta name="robots" content="noindex, nofollow">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="coe-figure.js"></script>
+<script src="sector-figure.js"></script>
+<style>
+html,body{margin:0;background:#000;color:#fff;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+::selection{background:#fff;color:#000}
+@keyframes qMarq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.q-marq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.q-track{display:flex;align-items:center;width:max-content;animation:qMarq 55s linear infinite}
+.q-marq:hover .q-track{animation-play-state:paused}
+.q-logo{flex:none;display:flex;align-items:center;justify-content:center;padding:0 clamp(24px,3vw,52px)}
+.q-logo img{display:block;width:auto;opacity:.72;transition:opacity .4s}
+.q-logo:hover img{opacity:1}
+.q-roll{position:relative;display:block;height:1.25em;line-height:1.25em;overflow:hidden}
+.q-roll > span{display:block;transition:transform .5s cubic-bezier(.65,0,.2,1)}
+.q-navi:hover .q-roll > span,.q-navi:focus-visible .q-roll > span{transform:translateY(-100%)}
+@media (prefers-reduced-motion: reduce){.q-roll > span{transition:none}}
+.q-proof .q-acc{transition:transform .7s cubic-bezier(.2,.8,.2,1) .3s,width .6s cubic-bezier(.2,.8,.2,1)!important}
+.q-proof:hover .q-acc{width:100%}
+@media (max-width:640px){.q-logo{padding:0 18px}.q-logo img{max-height:30px}.q-track{animation-duration:40s}}
+@media (prefers-reduced-motion: reduce){.q-track{animation:none}}
+</style>
+<style>
+/* Hero: etiqueta mono, titular en Poppins 600, bajada y nota con borde; abajo, las tres frases y «Desliza para descubrir». */
+.qh{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:clamp(92px,11.5vh,124px) 7vw clamp(26px,4.4vh,40px);color:#F5F5F3;font-family:'Poppins','Geist',system-ui,sans-serif;opacity:var(--qh-ho,1);transform:translate3d(0,var(--qh-hy,0px),0)}
+.qh__col{width:min(660px,52vw);margin:0 0 auto}
+.qh__eyebrow{margin:0 0 clamp(12px,2.6vh,22px);font:500 12px/1.35 'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,245,243,.74)}
+.qh__titulo{margin:0;max-width:9em;font-family:'Poppins','Geist',sans-serif;font-weight:600;font-size:clamp(2.3rem,min(4.9vw,7.6vh),4.6rem);letter-spacing:-.025em;line-height:1.06;color:#F5F5F3}
+.qh__ln{display:block}
+.qh__bajada{margin:clamp(14px,3vh,26px) 0 clamp(10px,1.8vh,18px);max-width:58ch;font:400 clamp(1.0625rem,1.03rem + .13vw,1.1875rem)/1.5 'Poppins',sans-serif;color:rgba(245,245,243,.74)}
+.qh__entidad{margin:0 0 clamp(16px,3.4vh,34px);max-width:60ch;padding-left:14px;border-left:2px solid rgba(245,245,243,.4);font:400 15px/1.55 'Poppins',sans-serif;color:rgba(245,245,243,.74)}
+.qh__cta{display:inline-flex;align-items:center;gap:22px;padding:9px 9px 9px 18px;border:1.5px solid #fff;border-radius:0;font-family:'Geist',system-ui,sans-serif;font-size:clamp(1rem,1.15vw,1.2rem);letter-spacing:-.01em;color:#fff;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1)}
+.qh__pie{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-top:clamp(28px,5vh,56px)}
+.qh__prueba{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(28px,3.4vw,56px);width:100%}
+.qh__prueba li{position:relative;padding-top:clamp(16px,2.4vh,24px);border-top:1px solid rgba(245,245,243,.18);font:400 15px/1.5 'Poppins',sans-serif;color:rgba(245,245,243,.66);transition-property:opacity,transform,color}
+.qh__prueba li:hover{color:rgba(245,245,243,.9)}
+.qh__prueba li::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:#F5F5F3;transition:width .9s cubic-bezier(.65,0,.2,1) .5s}
+.qh[data-lista="si"] .qh__prueba li::before{width:48px}
+.qh[data-lista="si"] .qh__prueba li:hover::before{width:100%;transition-delay:0s}
+.qh__prueba li:nth-child(2)::before{transition-delay:.65s}.qh__prueba li:nth-child(3)::before{transition-delay:.8s}
+.qh__prueba b{display:block;margin-bottom:8px;color:#F5F5F3;font-weight:600;font-size:clamp(20px,min(1.75vw,3.3vh),30px);line-height:1.12;letter-spacing:-.025em}
+.qh__desliza{display:flex;align-items:center;gap:10px;margin:0;white-space:nowrap;font:400 15px/1.4 'Geist',sans-serif;color:#F5F5F3}
+.qh__desliza svg{width:14px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.qh__desliza line{animation:qh-rueda 1.8s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes qh-rueda{0%{transform:translateY(0);opacity:1}70%{transform:translateY(4px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.qh__eyebrow,.qh__titulo,.qh__bajada,.qh__entidad,.qh__cta,.qh__prueba li,.qh__desliza{opacity:0;transform:translateY(-24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.qh[data-lista="si"] .qh__eyebrow,.qh[data-lista="si"] .qh__titulo,.qh[data-lista="si"] .qh__bajada,.qh[data-lista="si"] .qh__entidad,.qh[data-lista="si"] .qh__cta,.qh[data-lista="si"] .qh__prueba li,.qh[data-lista="si"] .qh__desliza{opacity:1;transform:none}
+.qh[data-lista="si"] .qh__titulo{transition-delay:.08s}.qh[data-lista="si"] .qh__bajada{transition-delay:.16s}.qh[data-lista="si"] .qh__entidad{transition-delay:.22s}
+.qh[data-lista="si"] .qh__cta{transition-delay:.28s}.qh[data-lista="si"] .qh__prueba li{transition-delay:.36s}.qh[data-lista="si"] .qh__prueba li:nth-child(2){transition-delay:.48s}.qh[data-lista="si"] .qh__prueba li:nth-child(3){transition-delay:.6s}.qh[data-lista="si"] .qh__desliza{transition-delay:.44s}
+@media (max-width:900px){
+  .qh{padding-top:clamp(96px,13vh,130px)}
+  .qh__col{width:100%;margin:auto 0 0}
+  .qh__titulo{font-size:clamp(2.1rem,9.5vw,3.2rem)}
+  .qh__pie{display:block;padding-top:22px}
+  .qh__prueba{grid-template-columns:1fr;width:100%;gap:12px}
+  .qh__prueba li{padding-top:10px;font-size:14px}
+  .qh__prueba b{font-size:18px;margin-bottom:4px}
+  .qh__desliza{display:none}
+  /* en el teléfono la nota sale (la bajada ya dice lo mismo) y la bajada va al tamaño del cuerpo */
+  .qh__entidad{display:none}
+  .qh__bajada{font-size:15px;margin-bottom:clamp(16px,3vh,26px)}
+}
+@media (max-width:900px) and (max-height:760px){.qh__entidad{display:none}.qh__prueba li:nth-child(n+2){display:none}}
+@media (max-height:520px) and (orientation:landscape){.qh{padding-top:70px}.qh__entidad,.qh__pie{display:none}.qh__titulo{font-size:clamp(1.8rem,6vh,2.4rem)}}
+/* Línea blanca de la transición al «¿Te suena…?». JS: --h núcleo, --f difuminado, --g resplandor, --lo brillo del destello;
+   data-lleno="1" cuando ya cubre la pantalla (luego se disuelve con la opacidad). */
+.q-velo{position:fixed;inset:0;z-index:3;pointer-events:none;visibility:hidden;overflow:hidden;--paper:#F5F5F3;--h:1px;--f:0px;--g:60px;--lo:0}
+.q-velo::before{content:"";position:absolute;left:0;right:0;top:50%;height:calc(var(--h) + 2 * var(--f));transform:translate3d(0,-50%,0);background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--paper) 30%,transparent) calc(var(--f) * .5),var(--paper) var(--f),var(--paper) calc(100% - var(--f)),color-mix(in srgb,var(--paper) 30%,transparent) calc(100% - var(--f) * .5),transparent 100%)}
+.q-velo[data-lleno="1"]{background:var(--paper)}.q-velo[data-lleno="1"]::before,.q-velo[data-lleno="1"]::after{display:none}
+.q-velo::after{content:"";position:absolute;left:0;right:0;top:50%;height:calc(var(--h) + 2 * var(--g));transform:translate3d(0,-50%,0);opacity:var(--lo);background:radial-gradient(ellipse 58% 50% at 50% 50%,rgba(255,255,255,.42),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 100%),linear-gradient(180deg,transparent 0,rgba(255,255,255,.06) calc(var(--g) * .4),rgba(255,255,255,.32) calc(var(--g) * .8),rgba(255,255,255,.85) calc(var(--g) - 1px),#fff var(--g),#fff calc(100% - var(--g)),rgba(255,255,255,.85) calc(100% - var(--g) + 1px),rgba(255,255,255,.32) calc(100% - var(--g) * .8),rgba(255,255,255,.06) calc(100% - var(--g) * .4),transparent 100%)}
+@media (prefers-reduced-motion:reduce){.qh__desliza line{animation:none}.qh__eyebrow,.qh__titulo,.qh__bajada,.qh__entidad,.qh__cta,.qh__prueba li,.qh__desliza{transition:none}}
+</style>
+</helmet>
+
+<div style="position:relative;background:#000;color:#fff;font-family:'Geist',system-ui,sans-serif;">
+
+  <div ref="{{ waveRef }}" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:{{ waveOp }};transform-origin:50% 50%;"></div>
+
+  <div aria-hidden="true" style="position:fixed;top:0;bottom:0;left:3.5vw;width:5px;z-index:31;pointer-events:none;">
+    <div style="position:absolute;inset:0;border-left:1px solid rgba(255,255,255,.2);border-right:1px solid rgba(255,255,255,.2);"></div>
+    <div ref="{{ railRef }}" style="position:absolute;inset:0;border-left:1px solid #fff;border-right:1px solid #fff;transform-origin:50% 0;transform:scaleY(0);"></div>
+  </div>
+
+  <header style="position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 7vw;background:{{ navBg }};filter:{{ navFilter }};transition:filter .4s cubic-bezier(.2,.8,.2,1),background .35s cubic-bezier(.2,.8,.2,1);">
+    <a href="#top" aria-label="Quind" style="display:block;flex:none;">
+      <img src="assets/quind-logo-blanco.png" alt="Quind" style="display:block;height:36px;width:auto;">
+    </a>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Principal" style="display:flex;align-items:center;gap:4px;">
+        <a href="#" class="q-navi" style="padding:8px 15px;border-radius:0;font-size:14px;letter-spacing:-.01em;color:#fff;white-space:nowrap;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:.72"><span class="q-roll"><span>Soluciones</span><span aria-hidden="true">Soluciones</span></span></a>
+        <a href="#centro-experiencia" class="q-navi" style="padding:8px 15px;border-radius:0;font-size:14px;letter-spacing:-.01em;color:#fff;white-space:nowrap;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:.72"><span class="q-roll"><span>Casos de éxito</span><span aria-hidden="true">Casos de éxito</span></span></a>
+        <a href="#" class="q-navi" style="padding:8px 15px;border-radius:0;font-size:14px;letter-spacing:-.01em;color:#fff;white-space:nowrap;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:.72"><span class="q-roll"><span>Metodología</span><span aria-hidden="true">Metodología</span></span></a>
+        <a href="#" class="q-navi" style="padding:8px 15px;border-radius:0;font-size:14px;letter-spacing:-.01em;color:#fff;white-space:nowrap;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:.72"><span class="q-roll"><span>Nosotros</span><span aria-hidden="true">Nosotros</span></span></a>
+        <a href="#confianza" class="q-navi" style="padding:8px 15px;border-radius:0;font-size:14px;letter-spacing:-.01em;color:#fff;white-space:nowrap;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:.72"><span class="q-roll"><span>Confianza</span><span aria-hidden="true">Confianza</span></span></a>
+      </nav>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:10px;flex:none;">
+    <a href="#" style="flex:none;display:{{ ctaDisp }};align-items:center;gap:14px;padding:5px 5px 5px 14px;border:1.5px solid #fff;border-radius:0;background:#fff;font-size:14px;letter-spacing:-.01em;color:#000;--bi:#fff;transition:background .3s cubic-bezier(.2,.8,.2,1);" style-hover="background:#e4e4e4;border-color:#e4e4e4">
+      <span style="white-space:nowrap;">Hablemos de tu reto</span>
+      <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </a>
+      <sc-if value="{{ narrowNav }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExp }}" aria-controls="menu-movil" aria-label="{{ menuLbl }}" style="position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1.5px solid #fff;border-radius:0;background:transparent;color:#fff;cursor:pointer;">
+          <span aria-hidden="true" style="position:absolute;left:12px;right:12px;top:50%;height:1.5px;background:#fff;transform:{{ burgA }};transition:transform .35s cubic-bezier(.2,.8,.2,1);"></span>
+          <span aria-hidden="true" style="position:absolute;left:12px;right:12px;top:50%;height:1.5px;background:#fff;transform:{{ burgB }};transition:transform .35s cubic-bezier(.2,.8,.2,1);"></span>
+        </button>
+      </sc-if>
+    </div>
+  </header>
+  <div id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú" aria-hidden="{{ menuHidden }}" style="position:fixed;inset:0;z-index:29;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(110px,16vh,140px) 7vw clamp(28px,5vh,48px);background:#111;visibility:{{ menuVis }};opacity:{{ menuOp }};transition:opacity .35s cubic-bezier(.2,.8,.2,1),visibility .35s;">
+    <nav aria-label="Principal"><ul style="margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.18);"><li style="overflow:hidden;"><a href="#" onClick="{{ closeMenu }}" tabindex="{{ menuTab }}" style="display:block;padding:10px 0;font-weight:500;font-size:clamp(30px,8vw,48px);line-height:1.1;letter-spacing:-.035em;color:#fff;transform:{{ menuItemTf }};transition:transform .6s cubic-bezier(.2,.8,.2,1) 0.08s;">Soluciones</a></li><li style="overflow:hidden;"><a href="#centro-experiencia" onClick="{{ closeMenu }}" tabindex="{{ menuTab }}" style="display:block;padding:10px 0;font-weight:500;font-size:clamp(30px,8vw,48px);line-height:1.1;letter-spacing:-.035em;color:#fff;transform:{{ menuItemTf }};transition:transform .6s cubic-bezier(.2,.8,.2,1) 0.13s;">Casos de éxito</a></li><li style="overflow:hidden;"><a href="#" onClick="{{ closeMenu }}" tabindex="{{ menuTab }}" style="display:block;padding:10px 0;font-weight:500;font-size:clamp(30px,8vw,48px);line-height:1.1;letter-spacing:-.035em;color:#fff;transform:{{ menuItemTf }};transition:transform .6s cubic-bezier(.2,.8,.2,1) 0.18s;">Metodología</a></li><li style="overflow:hidden;"><a href="#" onClick="{{ closeMenu }}" tabindex="{{ menuTab }}" style="display:block;padding:10px 0;font-weight:500;font-size:clamp(30px,8vw,48px);line-height:1.1;letter-spacing:-.035em;color:#fff;transform:{{ menuItemTf }};transition:transform .6s cubic-bezier(.2,.8,.2,1) 0.23s;">Nosotros</a></li><li style="overflow:hidden;"><a href="#confianza" onClick="{{ closeMenu }}" tabindex="{{ menuTab }}" style="display:block;padding:10px 0;font-weight:500;font-size:clamp(30px,8vw,48px);line-height:1.1;letter-spacing:-.035em;color:#fff;transform:{{ menuItemTf }};transition:transform .6s cubic-bezier(.2,.8,.2,1) 0.28s;">Confianza</a></li></ul></nav>
+    <a href="#" onClick="{{ closeMenu }}" tabindex="{{ menuTab }}" style="display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:6px 6px 6px 16px;border-radius:0;background:#fff;color:#000;font-size:16px;font-weight:500;--bi:#fff;"><span>Hablemos de tu reto</span><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+  </div>
+
+
+  <!-- Hero: las tres frases van dentro del hero (se juntaron la primera y la segunda pantalla), así que la franja «02 Banner» sale.
+       150 vh: el bloque queda fijo mientras se apaga, la onda se abre y la línea blanca crece; el blanco se disuelve en «¿Te suena…?». -->
+  <section id="top" data-screen-label="01 Hero" aria-labelledby="qh-titulo" style="position:relative;z-index:1;height:150vh;">
+    <div ref="{{ heroRef }}" class="qh" data-lista="{{ heroLista }}">
+      <div class="qh__col">
+        <h1 class="qh__titulo" id="qh-titulo"><span class="qh__ln">Ingeniería integral</span> <span class="qh__ln">para acelerar la</span> <span class="qh__ln">transformación</span> <span class="qh__ln">digital.</span></h1>
+        <p class="qh__bajada">Aceleramos tu evolución tecnológica integrando Desarrollo, Data e IA, Calidad y DevOps. Entregamos soluciones completas que respaldan a tu negocio desde la idea hasta la operación continua.</p>
+        <a href="#" class="qh__cta" style="--bi:#000;" style-hover="background:#fff;color:#000;--bi:#fff">
+          <span style="white-space:nowrap;">Hablemos de tu reto</span>
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+      <div class="qh__pie">
+        <ul class="qh__prueba">
+          <li><b>4 Centros de Excelencia (CoE)</b> integrados para dominar todo el ciclo de desarrollo.</li>
+          <li><b>Soluciones críticas</b> probadas en Retail, Sector Financiero, Seguros y Transporte.</li>
+          <li><b>Ingeniería especializada</b> con el respaldo de ser Partner Autorizado de Google Cloud (GCP).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transición al blanco: una línea blanca de lado a lado nace en la brecha de la onda con un destello, se ensancha difuminada
+       y termina en el papel, como un televisor viejo al encenderse. -->
+  <div ref="{{ veloRef }}" class="q-velo" aria-hidden="true"></div>
+
+  <section ref="{{ trackRef }}" id="centro-experiencia" data-screen-label="03 Te suena" aria-labelledby="coe-title" style="position:relative;z-index:2;height:{{ trackH }};">
+    <div ref="{{ stickyRef }}" style="position:sticky;top:0;height:100vh;overflow:hidden;">
+
+      <div aria-hidden="true" style="position:absolute;inset:0;background:#262626;clip-path:circle({{ wipeR }} at 3.5vw {{ L.ruleTop }});transition:clip-path {{ wipeDur }} cubic-bezier(.76,0,.24,1);"></div>
+
+      <div style="position:absolute;inset:0;color:#fff;opacity:{{ chromeOp }};transform:{{ chromeTf }};transition:opacity .5s cubic-bezier(.2,.8,.2,1) {{ chromeDl }},transform 1.1s cubic-bezier(.2,.8,.2,1) {{ chromeDl }};">
+        <div aria-hidden="true" style="position:absolute;left:0;width:{{ L.ruleW }};top:{{ L.ruleTop }};height:1px;background:rgba(255,255,255,.55);transform-origin:0 50%;transform:scaleX({{ drawP }});transition:transform 1s cubic-bezier(.65,0,.2,1) {{ drawDl }};">
+          <div style="position:absolute;left:{{ L.textLeft }};top:-1px;width:7.8vw;height:3px;background:#fff;transform-origin:0 50%;transform:scaleX({{ barP }});"></div>
+        </div>
+
+        <div ref="{{ headRef }}" style="position:absolute;left:{{ L.textLeft }};right:{{ L.right }};top:{{ L.titleTop }};">
+          <h2 id="coe-title" style="margin:0;overflow:hidden;font-weight:500;font-size:{{ L.titleSize }};line-height:1.04;letter-spacing:-.035em;text-wrap:balance;"><span style="display: block; transform: {{ titleTf }}; font-size: 47px; transition: transform .9s cubic-bezier(.2,.8,.2,1) {{ titleDl }};">¿Te suena alguna de estas situaciones?</span></h2>
+        </div>
+
+        <div ref="{{ figRef }}" aria-hidden="true" style="position:absolute;left:{{ L.figLeft }};right:{{ L.figRight }};top:{{ L.figTop }};bottom:{{ L.figBottom }};display:{{ L.figDisp }};"></div>
+
+        <div style="position:absolute;left:{{ L.textLeft }};right:{{ L.labelRight }};top:{{ L.labelTop }};height:{{ L.labelH }};">
+          <div style="display:{{ catRowDisp }};">
+            <sc-for list="{{ cases }}" as="v" hint-placeholder-count="0">
+              <p style="position:absolute;left:0;right:0;bottom:14px;margin:0;font:500 12px/1.3 'Geist Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;opacity:{{ v.op }};transform:{{ v.tf }};transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);">{{ v.cat }}</p>
+            </sc-for>
+          </div>
+            <div role="tablist" aria-label="Situaciones" style="position:absolute;left:0;right:0;bottom:12px;display:{{ tabsDisp }};gap:6px;overflow-x:auto;">
+              <sc-for list="{{ cases }}" as="v" hint-placeholder-count="0">
+                <button type="button" role="tab" aria-selected="{{ v.sel }}" onClick="{{ v.go }}" style="flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1.5px solid #fff;border-radius:0;background:{{ v.tabBg }};color:{{ v.tabFg }};font:500 11px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s;">
+                  <span>{{ v.n }}</span><span>{{ v.layer }}</span>
+                </button>
+              </sc-for>
+            </div>
+        </div>
+
+        <div ref="{{ textRef }}" style="position:absolute;left:{{ L.textLeft }};width:{{ L.textW }};top:{{ L.textTop }};">
+          <sc-for list="{{ cases }}" as="v" hint-placeholder-count="0">
+            <article aria-hidden="{{ v.hidden }}" style="position:absolute;left:0;right:0;top:0;pointer-events:{{ v.pe }};">
+              <div style="opacity:{{ v.op }};transform:{{ v.tf }};transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);">
+                <p style="margin:0 0 12px;display:{{ v.catDisp }};font:500 11px/1.3 'Geist Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72);">{{ v.cat }}</p>
+                
+                <blockquote style="margin:0;font-weight:600;font-size:clamp(17px,1.4vw,25px);line-height:1.22;letter-spacing:-.02em;text-wrap:pretty;">{{ v.quote }}</blockquote>
+                <p style="margin:14px 0 0;font-size:clamp(14px,1.02vw,17px);line-height:1.45;color:rgba(255,255,255,.82);text-wrap:pretty;">{{ v.sol }}</p>
+              </div>
+              <h3 aria-label="{{ v.metric }}" style="margin:clamp(56px,10vh,104px) 0 0;display:flex;overflow:hidden;font-weight:500;width:max-content;font-size:clamp(46px,min(6.4vw,12.5vh),132px);line-height:1;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;">
+                <sc-for list="{{ v.letters }}" as="ch" hint-placeholder-count="0">
+                  <span aria-hidden="true" style="display:inline-block;white-space:pre;transform:{{ ch.tf }};transition:transform .7s cubic-bezier(.2,.8,.2,1) {{ ch.delay }};">{{ ch.c }}</span>
+                </sc-for>
+              </h3>
+            </article>
+          </sc-for>
+        </div>
+
+        <div style="position:absolute;left:{{ L.textLeft }};top:{{ ctrlTop }};display:{{ ctrlDisp }};align-items:center;gap:14px;transition:top .5s cubic-bezier(.2,.8,.2,1);">
+          <button type="button" onClick="{{ prev }}" aria-label="Situación anterior" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid #fff;border-radius:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;opacity:{{ prevOp }};transition:background .3s,color .3s,opacity .3s;" style-hover="background:#fff;color:#000">←</button>
+          <span style="font:500 12px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.1em;font-variant-numeric:tabular-nums;">{{ counter }}</span>
+          <button type="button" onClick="{{ next }}" aria-label="Situación siguiente" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid #fff;border-radius:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;opacity:{{ nextOp }};transition:background .3s,color .3s,opacity .3s;" style-hover="background:#fff;color:#000">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section ref="{{ capRef }}" data-screen-label="04 Capacidades 360" aria-labelledby="cap-title" style="position: relative; z-index: 2; color: #fff; padding: calc(26vh + clamp(40px,6vh,72px)) {{ capPadR }} clamp(96px,16vh,160px) {{ capPadL }}; background-color: #141414">
+    <div ref="{{ capCanvasRef }}" aria-hidden="true" style="position:absolute;left:0;right:0;top:-1px;height:calc(26vh + 2px);overflow:hidden;background:#262626;"><span style="position:absolute;left:0;right:0;top:0.00%;height:calc(12.5% + 1px);background:#141414;transform-origin:50% 0;transform:scaleY(0);"></span><span style="position:absolute;left:0;right:0;top:12.50%;height:calc(12.5% + 1px);background:#141414;transform-origin:50% 0;transform:scaleY(0);"></span><span style="position:absolute;left:0;right:0;top:25.00%;height:calc(12.5% + 1px);background:#141414;transform-origin:50% 0;transform:scaleY(0);"></span><span style="position:absolute;left:0;right:0;top:37.50%;height:calc(12.5% + 1px);background:#141414;transform-origin:50% 0;transform:scaleY(0);"></span><span style="position:absolute;left:0;right:0;top:50.00%;height:calc(12.5% + 1px);background:#141414;transform-origin:50% 0;transform:scaleY(0);"></span><span style="position:absolute;left:0;right:0;top:62.50%;height:calc(12.5% + 1px);background:#141414;transform-origin:50% 0;transform:scaleY(0);"></span><span style="position:absolute;left:0;right:0;top:75.00%;height:calc(12.5% + 1px);background:#141414;transform-origin:50% 0;transform:scaleY(0);"></span><span style="position:absolute;left:0;right:0;top:87.50%;height:calc(12.5% + 1px);background:#141414;transform-origin:50% 0;transform:scaleY(0);"></span><span style="position:absolute;left:0;top:0;height:1px;width:100%;background:rgba(255,255,255,.35);transform-origin:0 50%;transform:scaleX(0);"></span></div>
+    
+    <div style="position:relative;display:flex;flex-direction:column;gap:clamp(16px,2.4vh,22px);max-width:1100px;">
+      <h2 id="cap-title" style="margin:0;overflow:hidden;max-width:16em;font-weight:500;font-size:clamp(30px,3.4vw,56px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance;"><span style="display:block;transform:{{ capTitleTf }};transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s;">Capacidades 360° para un entorno digital exigente.</span></h2>
+      <p style="margin:0;max-width:40em;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:rgba(255,255,255,.82);text-wrap:pretty;opacity:{{ capB.op }};transform:{{ capB.tf }};transition:opacity .8s cubic-bezier(.2,.8,.2,1) .65s,transform 1s cubic-bezier(.2,.8,.2,1) .65s;">Eliminamos la brecha entre construir, analizar y operar. Integramos cuatro Centros de Excelencia para entregar soluciones completas, confiables y listas para escalar según las necesidades del mercado.</p>
+    </div>
+
+    <sc-if value="{{ capWide }}" hint-placeholder-val="{{ true }}">
+      <div style="position:relative;margin-top:clamp(40px,6vh,64px);display:grid;grid-template-columns:min(58%, calc(74vh * 580 / 517)) minmax(0,1fr);gap:clamp(32px,4.5vw,80px);align-items:center;">
+        <div style="position:relative;width:100%;aspect-ratio:580/517;padding:14px;">
+          <span aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.5);transform-origin:0 50%;transform:scaleX({{ capFrame }});transition:transform 1s cubic-bezier(.65,0,.2,1) .2s;"></span>
+          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(255,255,255,.5);transform-origin:50% 0;transform:scaleY({{ capFrame }});transition:transform 1s cubic-bezier(.65,0,.2,1) .45s;"></span>
+          <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.5);transform-origin:100% 50%;transform:scaleX({{ capFrame }});transition:transform 1s cubic-bezier(.65,0,.2,1) .7s;"></span>
+          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:1px;background:rgba(255,255,255,.5);transform-origin:50% 100%;transform:scaleY({{ capFrame }});transition:transform 1s cubic-bezier(.65,0,.2,1) .95s;"></span>
+          <div style="position:relative;width:100%;height:100%;overflow:hidden;background:#1a1a1a;clip-path:{{ capWin }};transition:clip-path 1.2s cubic-bezier(.76,0,.24,1) .55s;">
+            <sc-for list="{{ caps }}" as="c" hint-placeholder-count="0">
+              <img src="{{ c.img }}" alt="" style="filter:grayscale(1) blur(5px) brightness(.55);position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:{{ c.clip }};transform:{{ c.zoom }};transition:clip-path .8s cubic-bezier(.65,0,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1);">
+            </sc-for>
+            <div style="position:absolute;inset:0;clip-path:{{ capFocus.clip }};filter:{{ capFocus.blur }};transition:clip-path 1s cubic-bezier(.76,0,.24,1),filter .7s cubic-bezier(.2,.8,.2,1);">
+              <sc-for list="{{ caps }}" as="c" hint-placeholder-count="0">
+                <img src="{{ c.img }}" alt="{{ c.alt }}" style="filter:grayscale(1) contrast(1.05);position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:{{ c.clip }};transform:{{ c.zoom }};transition:clip-path .8s cubic-bezier(.65,0,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1);">
+              </sc-for>
+            </div>
+            <div aria-hidden="true" style="position:absolute;left:{{ capFocus.l }};top:{{ capFocus.t }};width:{{ capFocus.w }};height:{{ capFocus.h }};border:1px solid rgba(255,255,255,.85);transition:left 1s cubic-bezier(.76,0,.24,1),top 1s cubic-bezier(.76,0,.24,1),width 1s cubic-bezier(.76,0,.24,1),height 1s cubic-bezier(.76,0,.24,1);">
+              <span style="position:absolute;left:{{ capFocus.k }};top:{{ capFocus.k }};width:12px;height:12px;border-left:2px solid #fff;border-top:2px solid #fff;transition:left .6s cubic-bezier(.2,.8,.2,1) .5s,top .6s cubic-bezier(.2,.8,.2,1) .5s;"></span>
+              <span style="position:absolute;right:{{ capFocus.k }};top:{{ capFocus.k }};width:12px;height:12px;border-right:2px solid #fff;border-top:2px solid #fff;transition:right .6s cubic-bezier(.2,.8,.2,1) .5s,top .6s cubic-bezier(.2,.8,.2,1) .5s;"></span>
+              <span style="position:absolute;left:{{ capFocus.k }};bottom:{{ capFocus.k }};width:12px;height:12px;border-left:2px solid #fff;border-bottom:2px solid #fff;transition:left .6s cubic-bezier(.2,.8,.2,1) .5s,bottom .6s cubic-bezier(.2,.8,.2,1) .5s;"></span>
+              <span style="position:absolute;right:{{ capFocus.k }};bottom:{{ capFocus.k }};width:12px;height:12px;border-right:2px solid #fff;border-bottom:2px solid #fff;transition:right .6s cubic-bezier(.2,.8,.2,1) .5s,bottom .6s cubic-bezier(.2,.8,.2,1) .5s;"></span>
+            </div>
+          </div>
+        </div>
+        <div role="tablist" aria-label="Centros de Excelencia" style="display:flex;flex-direction:column;">
+          <sc-for list="{{ caps }}" as="c" hint-placeholder-count="4">
+            <div style="position:relative;display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.2);opacity:{{ c.inOp }};transform:{{ c.inTf }};transition:opacity .8s cubic-bezier(.2,.8,.2,1) {{ c.inDl }},transform 1s cubic-bezier(.2,.8,.2,1) {{ c.inDl }};">
+              <span aria-hidden="true" style="position:absolute;left:0;right:0;top:-1px;height:3px;background:#fff;transform-origin:0 50%;transform:scaleX({{ c.ruleS }});transition:transform .7s cubic-bezier(.65,0,.2,1);"></span>
+              <button type="button" role="tab" aria-selected="{{ c.sel }}" onMouseEnter="{{ c.hover }}" onFocus="{{ c.hover }}" onClick="{{ c.hover }}" style="all:unset;cursor:pointer;display:flex;align-items:baseline;gap:16px;padding:clamp(16px,2.4vh,22px) 0;min-height:44px;">
+                <span style="flex:none;width:22px;font:500 11px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;color:rgba(255,255,255,.6);">{{ c.n }}</span>
+                <span style="flex:1;font-weight:500;font-size:clamp(18px,1.5vw,24px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;opacity:{{ c.op }};transition:opacity .4s;">{{ c.name }}</span>
+              </button>
+              <div role="tabpanel" aria-hidden="{{ c.hidden }}" style="display:grid;grid-template-rows:{{ c.rows }};transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1);">
+                <div style="overflow:hidden;padding-left:38px;">
+                  <p style="margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.82);text-wrap:pretty;">{{ c.text }}</p>
+                  <a href="#" style="display:inline-flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:14px 0 24px;padding:6px 6px 6px 14px;border:1.5px solid #fff;border-radius:0;background:transparent;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#fff;--bi:#000;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="background:#fff;color:#000;--bi:#fff"><span>Explorar capacidades</span><svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ capNarrow }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;margin-top:36px;margin-bottom:24px;">
+        <div style="position:relative;width:100%;aspect-ratio:580/517;padding:14px;">
+          <span aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.5);transform-origin:0 50%;transform:scaleX({{ capFrame }});transition:transform 1s cubic-bezier(.65,0,.2,1) .2s;"></span>
+          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(255,255,255,.5);transform-origin:50% 0;transform:scaleY({{ capFrame }});transition:transform 1s cubic-bezier(.65,0,.2,1) .45s;"></span>
+          <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.5);transform-origin:100% 50%;transform:scaleX({{ capFrame }});transition:transform 1s cubic-bezier(.65,0,.2,1) .7s;"></span>
+          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:1px;background:rgba(255,255,255,.5);transform-origin:50% 100%;transform:scaleY({{ capFrame }});transition:transform 1s cubic-bezier(.65,0,.2,1) .95s;"></span>
+          <div style="position:relative;width:100%;height:100%;overflow:hidden;background:#1a1a1a;clip-path:{{ capWin }};transition:clip-path 1.2s cubic-bezier(.76,0,.24,1) .55s;">
+            <sc-for list="{{ caps }}" as="c" hint-placeholder-count="0">
+              <img src="{{ c.img }}" alt="" style="filter:grayscale(1) blur(5px) brightness(.55);position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:{{ c.clip }};transform:{{ c.zoom }};transition:clip-path .8s cubic-bezier(.65,0,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1);">
+            </sc-for>
+            <div style="position:absolute;inset:0;clip-path:{{ capFocus.clip }};filter:{{ capFocus.blur }};transition:clip-path 1s cubic-bezier(.76,0,.24,1),filter .7s cubic-bezier(.2,.8,.2,1);">
+              <sc-for list="{{ caps }}" as="c" hint-placeholder-count="0">
+                <img src="{{ c.img }}" alt="{{ c.alt }}" style="filter:grayscale(1) contrast(1.05);position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:{{ c.clip }};transform:{{ c.zoom }};transition:clip-path .8s cubic-bezier(.65,0,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1);">
+              </sc-for>
+            </div>
+            <div aria-hidden="true" style="position:absolute;left:{{ capFocus.l }};top:{{ capFocus.t }};width:{{ capFocus.w }};height:{{ capFocus.h }};border:1px solid rgba(255,255,255,.85);transition:left 1s cubic-bezier(.76,0,.24,1),top 1s cubic-bezier(.76,0,.24,1),width 1s cubic-bezier(.76,0,.24,1),height 1s cubic-bezier(.76,0,.24,1);">
+              <span style="position:absolute;left:{{ capFocus.k }};top:{{ capFocus.k }};width:12px;height:12px;border-left:2px solid #fff;border-top:2px solid #fff;transition:left .6s cubic-bezier(.2,.8,.2,1) .5s,top .6s cubic-bezier(.2,.8,.2,1) .5s;"></span>
+              <span style="position:absolute;right:{{ capFocus.k }};top:{{ capFocus.k }};width:12px;height:12px;border-right:2px solid #fff;border-top:2px solid #fff;transition:right .6s cubic-bezier(.2,.8,.2,1) .5s,top .6s cubic-bezier(.2,.8,.2,1) .5s;"></span>
+              <span style="position:absolute;left:{{ capFocus.k }};bottom:{{ capFocus.k }};width:12px;height:12px;border-left:2px solid #fff;border-bottom:2px solid #fff;transition:left .6s cubic-bezier(.2,.8,.2,1) .5s,bottom .6s cubic-bezier(.2,.8,.2,1) .5s;"></span>
+              <span style="position:absolute;right:{{ capFocus.k }};bottom:{{ capFocus.k }};width:12px;height:12px;border-right:2px solid #fff;border-bottom:2px solid #fff;transition:right .6s cubic-bezier(.2,.8,.2,1) .5s,bottom .6s cubic-bezier(.2,.8,.2,1) .5s;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ capNarrow }}" hint-placeholder-val="{{ false }}">
+      <div role="tablist" aria-label="Centros de Excelencia" style="position:relative;display:flex;flex-direction:column;">
+        <sc-for list="{{ caps }}" as="c" hint-placeholder-count="4">
+          <div style="position:relative;display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.2);">
+            <span aria-hidden="true" style="position:absolute;left:0;right:0;top:-1px;height:3px;background:#fff;transform-origin:0 50%;transform:scaleX({{ c.ruleS }});transition:transform .7s cubic-bezier(.65,0,.2,1);"></span>
+            <button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.hover }}" style="all:unset;cursor:pointer;display:flex;align-items:baseline;gap:16px;padding:18px 0;min-height:44px;">
+              <span style="flex:none;width:22px;font:500 11px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;color:rgba(255,255,255,.6);">{{ c.n }}</span>
+              <span style="flex:1;font-weight:500;font-size:19px;line-height:1.2;letter-spacing:-.02em;opacity:{{ c.op }};transition:opacity .4s;">{{ c.name }}</span>
+            </button>
+            <div role="tabpanel" aria-hidden="{{ c.hidden }}" style="display:grid;grid-template-rows:{{ c.rows }};transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1);">
+              <div style="overflow:hidden;padding-left:38px;">
+                <p style="margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.82);text-wrap:pretty;">{{ c.text }}</p>
+                <a href="#" style="display:inline-flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:14px 0 22px;padding:6px 6px 6px 14px;border:1.5px solid #fff;border-radius:0;background:transparent;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#fff;--bi:#000;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="background:#fff;color:#000;--bi:#fff"><span>Explorar capacidades</span><svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </section>
+
+  <section ref="{{ secRef }}" data-screen-label="05 Sectores" aria-labelledby="sec-title" style="position:relative;z-index:3;height:{{ secTrackH }};background:#141414;color:#141414;">
+    <div style="position:sticky;top:0;height:100vh;overflow:hidden;border-radius:inherit;">
+      <div ref="{{ secBgRef }}" aria-hidden="true" style="position:absolute;inset:0;background:#cccccc;clip-path:circle(0% at 50% 0);"></div>
+      <div style="position:absolute;left:{{ capPadL }};right:{{ capPadR }};top:clamp(96px,13vh,132px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;z-index:1;">
+        <h2 id="sec-title" style="margin:0;overflow:hidden;font-weight:500;font-size:clamp(30px,3.4vw,56px);line-height:1.04;letter-spacing:-.035em;"><span style="display:block;transform:{{ secTitleTf }};transition:transform 1s cubic-bezier(.2,.8,.2,1) .1s;">Sectores que entendemos</span></h2>
+      </div>
+      <div ref="{{ secTrackRef }}" style="position:absolute;left:0;top:0;bottom:0;display:flex;width:300vw;will-change:transform;">
+        <sc-for list="{{ secs }}" as="s" hint-placeholder-count="3">
+          <article aria-hidden="{{ s.hidden }}" aria-label="{{ s.name }}" style="position:relative;flex:none;width:100vw;height:100%;box-sizing:border-box;display:grid;grid-template-columns:{{ secGridCols }};align-items:center;align-content:center;column-gap:clamp(40px,6vw,120px);row-gap:clamp(20px,3vh,32px);padding:{{ secPadTop }} {{ capPadR }} clamp(88px,13vh,128px) {{ capPadL }};">
+            <div style="position:relative;flex:none;height:{{ secTextH }};display:flex;flex-direction:column;align-items:stretch;gap:clamp(10px,1.8vh,18px);padding-top:clamp(16px,2.6vh,28px);border-top:1px solid rgba(20,20,20,.2);opacity:{{ s.op }};transform:{{ s.tf }};transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);">
+              <h3 style="margin:0;max-width:100%;font-weight:500;font-size:{{ secNameSize }};line-height:1.05;letter-spacing:-.04em;text-wrap:balance;">{{ s.name }}</h3>
+              <div style="flex:1 1 auto;display:flex;flex-direction:column;align-items:stretch;gap:clamp(14px,2.2vh,22px);">
+                <p style="margin:0;max-width:36em;font-size:{{ secTextSize }};line-height:1.55;color:rgba(20,20,20,.8);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{ secClamp }};overflow:hidden;">{{ s.text }}</p>
+                <a href="#" tabindex="{{ s.tab }}" style="display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:440px;box-sizing:border-box;min-height:52px;margin-top:auto;padding:6px 6px 6px 16px;border:1.5px solid #141414;border-radius:0;background:transparent;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#141414;--bi:#fff;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="background:#141414;color:#fff;--bi:#141414"><span>{{ s.cta }}</span><svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+              </div>
+            </div>
+            <div ref="{{ s.fig }}" aria-hidden="true" style="position:relative;order:{{ secFigOrder }};height:{{ secFigH }};min-width:0;will-change:transform,opacity;"></div>
+          </article>
+        </sc-for>
+      </div>
+      <div role="group" aria-label="Sectores" style="position:absolute;left:0;right:0;bottom:clamp(32px,5.5vh,56px);display:flex;align-items:center;justify-content:center;gap:4px;opacity:{{ secHead.op }};transition:opacity .9s cubic-bezier(.2,.8,.2,1) .4s;">
+        <sc-for list="{{ secs }}" as="s" hint-placeholder-count="3">
+          <button type="button" onClick="{{ s.go }}" aria-label="{{ s.dotLabel }}" aria-current="{{ s.cur }}" style="display:flex;align-items:center;justify-content:center;width:{{ s.dotHit }};height:44px;padding:0;border:0;background:transparent;cursor:pointer;transition:width .5s cubic-bezier(.2,.8,.2,1);"><span aria-hidden="true" style="display:block;width:{{ s.dotW }};height:8px;border-radius:0;background:{{ s.dotBg }};transition:width .5s cubic-bezier(.2,.8,.2,1),background .4s;"></span></button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div style="position:relative;z-index:2;margin-top:-100vh;height:270vh;">
+  <section ref="{{ trustRef }}" id="confianza" data-screen-label="06 Confianza" aria-labelledby="trust-title" style="position:sticky;top:0;height:100vh;overflow:hidden;background:#000;color:#fff;">
+    <img ref="{{ trustBgRef }}" src="assets/confianza/fondo.jpg" alt="" aria-hidden="true" style="position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;object-position:62% 50%;display:block;transform:scale({{ trustBgScale }});transform-origin:60% 50%;transition:transform 2.2s cubic-bezier(.16,1,.3,1);">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(0,0,0,.18);"></div>
+    <div aria-hidden="true" style="position:absolute;left:{{ tb.l }};right:{{ tb.r }};top:{{ tb.t }};bottom:{{ tb.b }};-webkit-backdrop-filter:blur(22px) brightness(.85);backdrop-filter:blur(22px) brightness(.85);background:rgba(0,0,0,.28);clip-path:{{ trustClip }};transition:clip-path 1.4s cubic-bezier(.76,0,.24,1) .35s;"></div>
+    <span aria-hidden="true" style="position:absolute;left:0;right:0;top:{{ tb.t }};height:1px;background:rgba(255,255,255,.75);transform-origin:0 50%;transform:scaleX({{ trustLine }});transition:transform 1.2s cubic-bezier(.65,0,.2,1);"></span>
+    <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:{{ tb.b }};height:1px;background:rgba(255,255,255,.75);transform-origin:100% 50%;transform:scaleX({{ trustLine }});transition:transform 1.2s cubic-bezier(.65,0,.2,1) .1s;"></span>
+    <span aria-hidden="true" style="position:absolute;top:0;bottom:0;left:{{ tb.l }};width:1px;background:rgba(255,255,255,.75);transform-origin:50% 0;transform:scaleY({{ trustLine }});transition:transform 1.2s cubic-bezier(.65,0,.2,1) .15s;"></span>
+    <span aria-hidden="true" style="position:absolute;top:0;bottom:0;right:{{ tb.r }};width:1px;background:rgba(255,255,255,.75);display:{{ tb.rd }};transform-origin:50% 100%;transform:scaleY({{ trustLine }});transition:transform 1.2s cubic-bezier(.65,0,.2,1) .25s;"></span>
+    <div style="position:absolute;left:{{ tb.l }};right:{{ tb.r }};top:{{ tb.t }};bottom:{{ tb.b }};box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,7vh,80px);padding:clamp(28px,5vh,64px) clamp(24px,3.6vw,64px);">
+      <h2 id="trust-title" style="margin:0;font-weight:600;letter-spacing:-.035em;line-height:1;">
+        <span style="display:block;width:max-content;overflow:hidden;padding-bottom:.04em;"><span style="position:relative;display:block;font-size:{{ tb.big }};line-height:.98;letter-spacing:-.045em;transform:{{ trustT.a }};transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .75s;"><span style="display:block;color:#fff;-webkit-text-fill-color:transparent;background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url(assets/confianza/fondo.jpg);background-size:cover,cover;background-position:62% 50%,62% 50%;background-attachment:fixed,fixed;-webkit-background-clip:text;background-clip:text;">SEGURIDAD,</span></span></span>
+        <span style="display:block;overflow:hidden;padding-bottom:.08em;"><span style="display:block;font-size:{{ tb.sm }};line-height:1.04;transform:{{ trustT.b }};transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .87s;">estándares y respaldo</span></span>
+        <span style="display:block;overflow:hidden;padding-bottom:.08em;"><span style="display:block;font-size:{{ tb.sm }};line-height:1.04;transform:{{ trustT.c }};transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .97s;">técnico como base</span></span>
+      </h2>
+      <ul aria-label="Certificaciones y alianzas" style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(28px,6vw,120px);">
+        <li style="opacity:{{ trustL.g.op }};transform:{{ trustL.g.tf }};transition:opacity .9s cubic-bezier(.2,.8,.2,1) 1.2s,transform 1s cubic-bezier(.2,.8,.2,1) 1.2s;"><img src="assets/confianza/google-cloud-partner-blanco.png" alt="Google Cloud Partner" style="display:block;height:{{ tb.gcp }};width:auto;"></li>
+        <li style="opacity:{{ trustL.i.op }};transform:{{ trustL.i.tf }};transition:opacity .9s cubic-bezier(.2,.8,.2,1) 1.35s,transform 1s cubic-bezier(.2,.8,.2,1) 1.35s;"><img src="assets/confianza/istqb-blanco.png" alt="ISTQB, International Software Testing Qualifications Board" style="display:block;height:{{ tb.istqb }};width:auto;"></li>
+      </ul>
+    </div>
+  </section>
+  </div>
+
+  <section ref="{{ logoRef }}" data-screen-label="02b Clientes" aria-labelledby="logos-title" style="position:relative;z-index:2;background:#000;padding:clamp(96px,16vh,170px) 0 clamp(96px,16vh,170px);">
+    <h2 id="logos-title" style="margin:0 0 clamp(48px,8vh,88px);padding:0 7vw;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2vh,20px);text-align:center;">
+      <span style="display:block;font-weight:500;font-size:clamp(34px,4.2vw,76px);line-height:1;letter-spacing:-.045em;">
+        <sc-for list="{{ logoWords }}" as="lw" hint-placeholder-count="5"><span style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em;"><span style="display:inline-block;color:{{ lw.c }};transform:{{ lw.tf }};transition:transform 1s cubic-bezier(.2,.8,.2,1) {{ lw.d }};">{{ lw.w }}</span></span> </sc-for>
+      </span>
+    </h2>
+    <div class="q-marq" style="opacity:{{ logoIn.op }};transform:{{ logoIn.tf }};filter:{{ logoBlur }};transition:opacity 1.2s cubic-bezier(.2,.8,.2,1) .55s,transform 1.2s cubic-bezier(.2,.8,.2,1) .55s,filter 1.2s cubic-bezier(.2,.8,.2,1) .55s;">
+      <ul class="q-track" style="margin:0;padding:0;list-style:none;"><li class="q-logo"><img src="assets/logos/cesde.png" alt="Cesde" style="height:27px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/comfama.png" alt="Comfama" style="height:26px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/comfandi.png" alt="Comfandi" style="height:43px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/afp-crecer.png" alt="AFP Crecer" style="height:26px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/flypass.png" alt="Flypass" style="height:31px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/grupo-exito.png" alt="Grupo Éxito" style="height:44px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/grupo-nutresa.png" alt="Grupo Nutresa" style="height:35px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/presente-fondo-de-empleados.png" alt="Presente Fondo de Empleados" style="height:36px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/proteccion.png" alt="Protección" style="height:27px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/satrack.png" alt="Satrack" style="height:30px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/grupo-sura.png" alt="Grupo Sura" style="height:40px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/taxis-libres.png" alt="Taxis Libres" style="height:38px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/wingo.png" alt="Wingo" style="height:33px;" loading="lazy"></li><li class="q-logo"><img src="assets/logos/yamaha.png" alt="Yamaha" style="height:30px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/cesde.png" alt="" style="height:27px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/comfama.png" alt="" style="height:26px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/comfandi.png" alt="" style="height:43px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/afp-crecer.png" alt="" style="height:26px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/flypass.png" alt="" style="height:31px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/grupo-exito.png" alt="" style="height:44px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/grupo-nutresa.png" alt="" style="height:35px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/presente-fondo-de-empleados.png" alt="" style="height:36px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/proteccion.png" alt="" style="height:27px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/satrack.png" alt="" style="height:30px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/grupo-sura.png" alt="" style="height:40px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/taxis-libres.png" alt="" style="height:38px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/wingo.png" alt="" style="height:33px;" loading="lazy"></li><li class="q-logo" aria-hidden="true"><img src="assets/logos/yamaha.png" alt="" style="height:30px;" loading="lazy"></li></ul>
+    </div>
+  </section>
+
+  <footer ref="{{ footRef }}" data-screen-label="06 Footer" style="position:{{ footPos }};bottom:0;z-index:1;visibility:hidden;background:#1e1e1e;color:#fff;padding:clamp(44px,7vh,72px) {{ capPadR }} clamp(18px,2.6vh,28px) {{ capPadL }};">
+    <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2vh,20px);padding-bottom:clamp(28px,5vh,48px);opacity:{{ footA.op }};transform:{{ footA.tf }};transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1);">
+      <a href="#top" aria-label="Quind, volver al inicio" style="display:block;">
+        <img src="assets/quind-logo-blanco.png" alt="Quind" style="display:block;height:clamp(40px,4.2vw,64px);width:auto;">
+      </a>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+        <a href="#" aria-label="LinkedIn" style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;opacity:.85;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:1;transform:translateY(-3px)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><rect x="2.5" y="2.5" width="19" height="19" rx="4"></rect><circle cx="7.6" cy="7.6" r="1" fill="#fff" stroke="none"></circle><path d="M7.6 11v6M11.4 17v-6M11.4 13.6c0-1.6 1.2-2.6 2.6-2.6s2.5 1 2.5 2.6V17"></path></svg></a>
+        <a href="#" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;opacity:.85;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:1;transform:translateY(-3px)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"></circle></svg></a>
+        <a href="#" aria-label="YouTube" style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;opacity:.85;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:1;transform:translateY(-3px)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9.2l5 2.8-5 2.8z" fill="#fff"></path></svg></a>
+        <a href="#" aria-label="Spotify" style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;opacity:.85;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:1;transform:translateY(-3px)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><circle cx="12" cy="12" r="9.5"></circle><path d="M7 9.4c3.4-1 7.1-.7 10 1M7.6 12.5c2.8-.8 5.8-.5 8.3.9M8.3 15.4c2.2-.6 4.4-.4 6.3.7"></path></svg></a>
+        <a href="#" aria-label="WhatsApp" style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;opacity:.85;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="opacity:1;transform:translateY(-3px)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><path d="M4 20l1.3-3.8A8.6 8.6 0 1 1 8 18.9z"></path><path d="M9.3 8.7c.3-.4.8-.4 1 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.4.7 0 1-.9.9-2.2 1.1-3.3.5a8.6 8.6 0 0 1-3.6-3.6c-.6-1.1-.4-2.4.6-3.2z" stroke-width="1.2"></path></svg></a>
+      </div>
+    </div>
+    <div style="position:relative;display:grid;grid-template-columns:{{ footCols }};border-top:1px solid rgba(255,255,255,.2);opacity:{{ footB.op }};transform:{{ footB.tf }};transition:opacity .9s cubic-bezier(.2,.8,.2,1) .15s,transform 1.1s cubic-bezier(.2,.8,.2,1) .15s;">
+      <div style="display:flex;flex-direction:column;padding:clamp(18px,3.2vh,30px) {{ footColPad }};border-left:{{ footFirstBorder }};border-top:{{ footFirstBorder }};padding-left:0;">
+        <p style="display:flex;align-items:baseline;gap:12px;margin:0 0 clamp(12px,2vh,18px);"><span style="font-weight:500;font-size:15px;letter-spacing:-.02em;color:#fff;">Servicios</span></p>
+        <nav aria-label="Servicios" style="display:flex;flex-direction:column;gap:8px;">
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Desarrollo de software</a>
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Calidad de software</a>
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">DevOps y cloud</a>
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Datos y analítica</a>
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Cómo trabajamos con IA</a>
+        </nav></div>
+      <div style="display:flex;flex-direction:column;padding:clamp(18px,3.2vh,30px) {{ foot2.pad }};border-left:{{ foot2.bl }};border-top:{{ foot2.bt }};">
+        <p style="display:flex;align-items:baseline;gap:12px;margin:0 0 clamp(12px,2vh,18px);"><span style="font-weight:500;font-size:15px;letter-spacing:-.02em;color:#fff;">Nosotros</span></p>
+        <nav aria-label="Nosotros" style="display:flex;flex-direction:column;gap:8px;">
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Nosotros</a>
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Casos de éxito</a>
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Industrias</a>
+          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Contacto</a>
+        </nav></div>
+      <div style="display:flex;flex-direction:column;grid-column:{{ foot3.span }};padding:clamp(18px,3.2vh,30px) {{ foot3.pad }};border-left:{{ foot3.bl }};border-top:{{ foot3.bt }};">
+        <p style="display:flex;align-items:baseline;gap:12px;margin:0 0 clamp(12px,2vh,18px);"><span style="font-weight:500;font-size:15px;letter-spacing:-.02em;color:#fff;">Contacto</span></p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="tel:+573001742739" style="width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">+57 300 174 2739</a>
+          <a href="mailto:marketing@quind.io" style="width:max-content;max-width:100%;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">marketing@quind.io</a>
+          <p style="margin:0;max-width:22em;font-size:13px;line-height:1.45;color:rgba(255,255,255,.82);">Carrera 43 #14-109, Av. El Poblado, edificio Nova Tempo, oficina 9702, Medellín</p>
+        </div></div>
+    </div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:clamp(12px,2vh,18px);border-top:1px solid rgba(255,255,255,.2);font:500 10px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);">
+      <span>© 2026 Quind S.A.S.</span>
+      <a href="#top" style="display:flex;align-items:center;min-height:44px;color:#fff;" style-hover="opacity:.7">Arriba ↑</a>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;introVh&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:20,&quot;max&quot;:200,&quot;step&quot;:5,&quot;unit&quot;:&quot;vh&quot;,&quot;default&quot;:35,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Ritmo de scroll&quot;},&quot;stepVh&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:30,&quot;max&quot;:200,&quot;step&quot;:5,&quot;unit&quot;:&quot;vh&quot;,&quot;default&quot;:75,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Ritmo de scroll&quot;}}">
+const CASES = [
+  { n: '01', layer: 'Calidad', cat: 'Value Management & Quality Assurance', eyebrow: 'Situación real', quote: '“Tenemos demasiados datos, pero tomar una decisión clave nos toma días.”', sol: 'Desplegamos modelos predictivos en la nube que procesan transacciones en vivo para activar descuentos personalizados, impulsando la fidelización y las ventas.', metric: 'Eficiencia', antes: 'Decisiones que toman días', ahora: 'Descuentos personalizados en vivo' },
+  { n: '02', layer: 'Datos e IA', cat: 'Data, AI & Analytics', eyebrow: 'Situación real · Cajas de compensación', quote: '“Recibir miles de perfiles es inmanejable; el equipo de selección pierde días filtrando a mano.”', sol: 'En el sector de Cajas de Compensación, implementamos un agente de IA que evalúa 19 criterios por postulante y entrega automáticamente el Top 10 priorizado, eliminando el filtrado manual.', metric: 'Innovación', antes: 'Miles de perfiles filtrados a mano', ahora: 'Top 10 priorizado por IA' },
+  { n: '03', layer: 'DevOps', cat: 'DevOps & Cloud', eyebrow: 'Situación real · Operación de flota', quote: '“Tenemos toda la operación en la calle, pero la información está dispersa en varios sistemas y no podemos ver qué pasa en tiempo real.”', sol: 'Construimos una interfaz única de rastreo de flota sobre Google Maps (micro-frontends), consolidando en vivo capas de calor, riesgo, tráfico y cobertura.', metric: 'Visibilidad', antes: 'Información dispersa en varios sistemas', ahora: 'Toda la flota en vivo en una sola interfaz' },
+  { n: '04', layer: 'Desarrollo', cat: 'Custom Dev & Software Integration', eyebrow: 'Situación real · Servicios financieros', quote: '“Actualizar una sola funcionalidad nos obliga a apagar el sistema por riesgo a que colapse.”', sol: 'Migramos su sistema monolítico a una arquitectura de micro-frontends, logrando despliegues modulares con alta disponibilidad y cero interrupciones al usuario.', metric: 'Impacto', antes: 'Riesgo constante de caídas', ahora: 'Alta disponibilidad operativa' }
+];
+const CAPS = [
+  { n: '01', short: 'Desarrollo', name: 'Custom Dev & Software Integration', img: 'assets/export/capDev.jpg', text: 'Creamos software a la medida e integraciones escalables que te liberan de sistemas legados y licencias rígidas, logrando ahorros comprobados de hasta 90% en costos de licenciamiento mediante motores propios.' },
+  { n: '02', short: 'Datos e IA', name: 'Data, AI & Analytics', img: 'assets/export/capData.jpg', text: 'Desplegamos Inteligencia Artificial predictiva, agentes de IA y datos gobernados que eliminan silos y aceleran hasta un 600% tus procesos analíticos sobre una única fuente de verdad lista para decidir.' },
+  { n: '03', short: 'Calidad', name: 'Value Management & Quality Assurance', img: 'assets/export/capQa.jpg', text: 'Automatizamos tus pruebas con IA para eliminar el cuello de botella manual y blindar cada lanzamiento, reduciendo las validaciones de certificación de 4 días a solo 3 minutos.' },
+  { n: '04', short: 'DevOps', name: 'DevOps & Cloud', img: 'assets/export/capOps.jpg', text: 'Modernizamos tu infraestructura en la nube con pipelines automatizados, observabilidad continua y FinOps, acelerando tus salidas a producción de 7 días a 30 minutos con total control financiero.' }
+];
+const SECS = [
+  { n: '01', name: 'Retail', cta: 'Ver casos de retail', text: 'En retail todo se decide antes de abrir las puertas: precios, descuentos y pedidos de compra tienen que estar listos a primera hora, sobre volúmenes enormes de datos. Hemos trabajado en esa carrera contra el reloj, desde procesos nocturnos que mueven cientos de millones de registros hasta salidas a producción que antes tardaban días.' },
+  { n: '02', name: 'Transporte y movilidad', cta: 'Ver casos de transporte y movilidad', text: 'En transporte y movilidad la tecnología es la operación. Cada paso por un peaje o un parqueadero es una transacción que debe cuadrar y facturarse ante la autoridad tributaria. Hemos modernizado plataformas de recaudo, conciliado pagos, dado visibilidad a flotas en tiempo real y automatizado las pruebas que protegen cada liberación.' },
+  { n: '03', name: 'Banca y servicios financieros', cta: 'Ver casos de banca y servicios financieros', text: 'En banca y servicios financieros cada dato es sensible y cada decisión debe poder explicarse. Diseñamos la arquitectura que une la identidad de más de 1,2 millones de personas entre canales y segmentamos años de historia de afiliados, siempre con gobierno de datos y trazabilidad de punta a punta.' }
+];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const suave = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+const VS = `
+uniform float uTime;uniform float uAmplitude;uniform float uFrequency;uniform float uSize;uniform float uPixelRatio;uniform float uLayerOffset;uniform float uGridWidth;uniform float uGridDepth;uniform float uAbre;
+varying float vElevation;varying float vEdgeFade;varying float vDepthFade;
+void main(){
+  vec3 pos=position;float nx=pos.x/(uGridWidth*0.5);float nz=pos.z/(uGridDepth*0.5);float freq=uFrequency;float t=uTime;
+  float wave1=sin(pos.x*0.14*freq+t*0.9+uLayerOffset)*2.6;
+  float wave2=cos(pos.z*0.22*freq-t*0.7+pos.x*0.08*freq)*1.8;
+  float wave3=sin((pos.x*0.28-pos.z*0.18)*freq+t*1.25+uLayerOffset*1.5)*0.85;
+  float twist=sin(pos.x*0.09*freq+t*0.45)*pos.z*0.14;
+  float elevation=(wave1+wave2+wave3+twist)*uAmplitude;pos.y+=elevation;
+  pos.z+=sin(pos.x*0.12+t*0.6+uLayerOffset)*0.8*uAmplitude;
+  float leftFade=pow(smoothstep(-0.68,-0.14,nx),1.35);float rightFade=smoothstep(1.0,0.35,nx);
+  vEdgeFade=leftFade*rightFade*smoothstep(1.0,0.25,abs(nz));
+  vElevation=clamp((elevation/max(0.1,4.8*uAmplitude))*0.5+0.5,0.0,1.0);
+  vec4 mv=modelViewMatrix*vec4(pos,1.0);vec4 cp=projectionMatrix*mv;if(uAbre>0.0){float ny=cp.y/cp.w;float g=uAbre*0.34;cp.y=sign(ny)*(g+abs(ny)*(1.0-g*0.55))*cp.w;}gl_Position=cp;
+  float dist=-mv.z;vDepthFade=smoothstep(75.0,18.0,dist);
+  float sizeBoost=mix(0.45,1.45,pow(vElevation,1.4));
+  gl_PointSize=(uSize*sizeBoost*uPixelRatio*260.0)/max(1.0,dist);
+}`;
+const FS = `
+uniform vec3 uColorHigh;uniform vec3 uColorLow;uniform float uOpacity;
+varying float vElevation;varying float vEdgeFade;varying float vDepthFade;
+void main(){
+  vec2 c=gl_PointCoord-vec2(0.5);float d=length(c);if(d>0.5)discard;
+  float a=smoothstep(0.5,0.18,d);float b=pow(vElevation,1.5);
+  vec3 col=mix(uColorLow,uColorHigh,b);
+  gl_FragColor=vec4(col,a*vEdgeFade*vDepthFade*mix(0.18,1.0,b)*uOpacity);
+}`;
+
+class Component extends DCLogic {
+  state = { p: 0, k: 0, w: window.innerWidth || 1440, h: window.innerHeight || 900, loaded: false, c: 0, prev: -1 };
+  waveRef = React.createRef();
+  trackRef = React.createRef();
+  bannerRef = React.createRef();
+  figRef = React.createRef();
+  headRef = React.createRef();
+  textRef = React.createRef();
+  railRef = React.createRef();
+  stickyRef = React.createRef();
+  capRef = React.createRef();
+  capCanvasRef = React.createRef();
+  secRef = React.createRef();
+  secBgRef = React.createRef();
+  secTrackRef = React.createRef();
+  heroRef = React.createRef();
+  veloRef = React.createRef();
+  trustRef = React.createRef();
+  trustBgRef = React.createRef();
+  logoRef = React.createRef();
+  footRef = React.createRef();
+  footCanvasRef = React.createRef();
+  secRows = [0, 1, 2].map(() => React.createRef());
+
+  componentDidMount() {
+    this.RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const b = this.bannerRef.current;
+    if (b && 'IntersectionObserver' in window) {
+      this.io = new IntersectionObserver((es) => {
+        es.forEach(e => {
+          if (e.isIntersecting && e.intersectionRatio >= .35) { if (!this.state.bannerIn) this.setState({ bannerIn: true }); }
+          else if (!e.isIntersecting && this.state.bannerIn) this.setState({ bannerIn: false });
+        });
+      }, { threshold: [0, .35] });
+      this.io.observe(b);
+    } else this.setState({ bannerIn: true });
+    const lg = this.logoRef.current;
+    if (lg && 'IntersectionObserver' in window) {
+      this.ioLogo = new IntersectionObserver((es) => {
+        es.forEach(e => {
+          if (e.isIntersecting && e.intersectionRatio >= .3) { if (!this.state.logoIn) this.setState({ logoIn: true }); }
+          else if (!e.isIntersecting && this.state.logoIn) this.setState({ logoIn: false });
+        });
+      }, { threshold: [0, .3] });
+      this.ioLogo.observe(lg);
+    } else this.setState({ logoIn: true });
+    this.initCapDots();
+    this.initSec();
+    this.initFoot();
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => { this.raf = null; this.measure(); });
+    };
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setMenu(false); };
+    window.addEventListener('keydown', this.onKey);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this.measure();
+    this.t0 = setTimeout(() => this.setState({ loaded: true }), 80);
+    this.initWave();
+    this.initFig();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.measure());
+  }
+
+  componentDidUpdate() {
+    const s = this.state;
+    if (s.menu && s.w >= 980) this.setMenu(false);
+    const key = [s.w >= 760 && s.h >= 580, s.h < 760, s.w >= 1100, s.hb, (s.hs || []).join(','), s.c].join('|');
+    if (key === this.lastKey) return;
+    this.lastKey = key;
+    clearTimeout(this.rm);
+    this.rm = setTimeout(() => this.measure(), 0);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('keydown', this.onKey);
+    document.documentElement.style.overflow = '';
+    window.removeEventListener('resize', this.onScroll);
+    window.removeEventListener('resize', this.onWaveResize);
+    window.removeEventListener('resize', this.onFigResize);
+
+    window.removeEventListener('mousemove', this.onMouse);
+    cancelAnimationFrame(this.loop);
+    clearTimeout(this.t0); clearTimeout(this.tw); clearTimeout(this.tf); clearTimeout(this.rm);
+    if (this.io) this.io.disconnect();
+    clearTimeout(this.tFocus); cancelAnimationFrame(this.footLoop); cancelAnimationFrame(this.capLoop); cancelAnimationFrame(this.secLoop); if (this.ioSec) this.ioSec.disconnect(); if (this.ioLogo) this.ioLogo.disconnect(); if (this.ioTrust) this.ioTrust.disconnect();
+    window.removeEventListener('resize', this.onCapResize);
+    if (this.renderer) { this.renderer.dispose(); this.renderer.domElement.remove(); }
+  }
+
+  initCapDots() {
+    const tick = () => {
+      this.capLoop = requestAnimationFrame(tick);
+      const band = this.capCanvasRef.current, sec = this.capRef.current;
+      if (!band || !sec) return;
+      const r = sec.getBoundingClientRect(), VH = window.innerHeight, Hc = band.clientHeight;
+      if (!this.state.capIn && (VH - r.top) > Hc + VH * .12) { this.setState({ capIn: true, capFocusing: true }); this.tFocus = setTimeout(() => this.setState({ capFocusing: false }), 1700); }
+      if (r.top > VH || r.top + Hc < 0) return;
+      const p = this.RM ? 1 : clamp((VH - r.top) / (VH * .75));
+      const kids = band.children, n = kids.length - 1;
+      for (let i = 0; i < n; i++) {
+        const q = clamp((p * 1.5 - (n - 1 - i) / (n - 1) * .5) / 1), e = 1 - Math.pow(1 - q, 3);
+        const v = 'scaleY(' + e.toFixed(4) + ')';
+        if (kids[i].style.transform !== v) kids[i].style.transform = v;
+      }
+      const ln = kids[n], lv = 'scaleX(' + clamp(p * 1.4).toFixed(4) + ')';
+      if (ln.style.transform !== lv) ln.style.transform = lv;
+    };
+    this.capLoop = requestAnimationFrame(tick);
+  }
+
+
+  initSec() {
+    this.secF = 0; this.secFig = [];
+    const tick = () => {
+      this.secLoop = requestAnimationFrame(tick);
+      const el = this.secRef.current;
+      if (!el) return;
+      if (window.QuindSecFig) this.secRows.forEach((ref, i) => { if (!this.secFig[i] && ref.current) this.secFig[i] = window.QuindSecFig.crear(ref.current, i); });
+      const rr = el.getBoundingClientRect(), VH = window.innerHeight;
+      { const cp = this.RM ? 0 : clamp((VH - rr.bottom) / VH);
+        const tf = cp > 0 ? 'scale(' + (1 - cp * .06).toFixed(4) + ')' : '';
+        if (el.style.transform !== tf) { el.style.transform = tf; el.style.transformOrigin = '50% 100%'; el.style.borderRadius = cp > 0 ? '0 0 ' + (cp * 56).toFixed(1) + 'px ' + (cp * 56).toFixed(1) + 'px' : ''; el.style.boxShadow = cp > 0 ? '0 30px 60px rgba(0,0,0,' + (cp * .5).toFixed(3) + ')' : ''; }
+        const tIn = !!this.state.trustIn;
+        if (!tIn && cp > .3) this.setState({ trustIn: true });
+        else if (tIn && rr.bottom > VH + 2) this.setState({ trustIn: false }); }
+      if (rr.bottom < -VH || rr.top > VH) return;
+      const bg = this.secBgRef.current; if (bg) { const bp = this.RM ? 1 : clamp((VH - rr.top) / (VH * .55)); const v = bp >= 1 ? 'none' : 'circle(' + (bp * 150).toFixed(2) + '% at 50% 0)'; if (bg.style.clipPath !== v) bg.style.clipPath = v; }
+      if (!this.state.secIn && rr.top < VH * .6) this.setState({ secIn: true });
+      const p = clamp(-rr.top / Math.max(1, rr.height - VH)), seg = Math.min(1.9999, p * 2), si = Math.floor(seg);
+      const tgt = si + suave(.35, .65, seg - si);
+      this.secF = this.RM ? tgt : this.secF + (tgt - this.secF) * .2;
+      if (Math.abs(this.secF - tgt) < .0005) this.secF = tgt;
+      const tr = this.secTrackRef.current;
+      if (tr) { const v = 'translate3d(' + (-this.secF * 100).toFixed(3) + 'vw,0,0)'; if (tr.style.transform !== v) tr.style.transform = v; }
+      this.secRows.forEach((ref, i) => {
+        const fg = ref.current; if (!fg) return;
+        const d = i - this.secF, ad = Math.min(1, Math.abs(d));
+        const v = this.RM ? 'none' : 'translate3d(' + (-d * 38).toFixed(2) + 'vw,0,0) scale(' + (1 - ad * .14).toFixed(4) + ')';
+        if (fg.style.transform !== v) { fg.style.transform = v; fg.style.opacity = (1 - ad * .85).toFixed(3); }
+      });
+      const act = Math.round(this.secF);
+      if (act !== this.state.secA) this.setState({ secA: act });
+      const pinned = rr.top <= 4;
+      this.secFig.forEach((sv, i) => { if (sv) sv.set(!!this.state.secIn && pinned && i === act); });
+    };
+    this.secLoop = requestAnimationFrame(tick);
+  }
+
+  initFoot() {
+    const tick = () => {
+      this.footLoop = requestAnimationFrame(tick);
+      const sec = this.logoRef.current, ft = this.footRef.current, tsec = this.trustRef.current;
+      if (!sec || !ft) return;
+      if (tsec && this.state.trustIn && tsec.getBoundingClientRect().bottom < 0) this.setState({ trustIn: false });
+      const bgI = this.trustBgRef.current;
+      if (bgI && tsec && !this.RM) { const r0 = tsec.getBoundingClientRect(), H0 = window.innerHeight; if (r0.bottom > 0 && r0.top < H0) { const q = clamp((H0 - r0.top) / (H0 + r0.height)); const v = (q - .5) * -12 + '%'; if (bgI.style.top !== 'calc(-10% + ' + v + ')') bgI.style.top = 'calc(-10% + ' + v + ')'; } }
+      const VH = window.innerHeight, sb = sec.getBoundingClientRect().bottom, fh = Math.min(ft.offsetHeight, VH);
+      const vis = sb < VH + 50 ? 'visible' : 'hidden';
+      if (ft.style.visibility !== vis) ft.style.visibility = vis;
+      if (sb > VH + 50 || sb < -50) return;
+      const p = this.RM ? 0 : clamp((VH - sb) / fh);
+      if (!this.state.footIn && p > .25) this.setState({ footIn: true });
+      const rad = (p * 56).toFixed(1) + 'px', tf = 'scale(' + (1 - p * .06).toFixed(4) + ')';
+      if (sec.style.transform !== tf) { sec.style.transform = tf; sec.style.transformOrigin = '50% 100%'; sec.style.borderRadius = '0 0 ' + rad + ' ' + rad; sec.style.boxShadow = '0 30px 60px rgba(0,0,0,' + (p * .5).toFixed(3) + ')'; }
+    };
+    this.footLoop = requestAnimationFrame(tick);
+  }
+
+  secShape(i, cols, rows) {
+    const c = document.createElement('canvas'); c.width = cols; c.height = rows;
+    const g = c.getContext('2d'), S = rows * .78, cx = cols / 2, cy = rows / 2;
+    g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.translate(cx, cy);
+    if (i === 0) {
+      g.save(); g.rotate(-.5); const w = S * 1.25, hh = S * .62;
+      g.beginPath(); g.moveTo(-w / 2, -hh / 2); g.lineTo(w / 2 - hh / 2, -hh / 2); g.lineTo(w / 2, 0); g.lineTo(w / 2 - hh / 2, hh / 2); g.lineTo(-w / 2, hh / 2); g.closePath(); g.fill();
+      g.globalCompositeOperation = 'destination-out';
+      g.beginPath(); g.arc(w / 2 - hh * .55, 0, hh * .14, 0, 6.2832); g.fill();
+      g.lineWidth = Math.max(1, S * .05); g.beginPath(); g.moveTo(-w * .32, -hh * .14); g.lineTo(w * .12, -hh * .14); g.moveTo(-w * .32, hh * .16); g.lineTo(-w * .02, hh * .16); g.stroke();
+      g.restore();
+    } else if (i === 1) {
+      const lw = Math.max(1, S * .1); g.lineWidth = lw;
+      g.fillRect(-S * .95, -S * .45, S * .16, S * .95);
+      g.save(); g.translate(-S * .87, -S * .3); g.rotate(-.12);
+      for (let k = 0; k < 6; k++) if (k % 2 === 0) g.fillRect(S * .1 + k * S * .24, -S * .06, S * .26, S * .12); else { g.lineWidth = Math.max(1, S * .03); g.strokeRect(S * .1 + k * S * .24, -S * .06, S * .24, S * .12); }
+      g.restore();
+      g.lineWidth = Math.max(1, S * .06);
+      g.beginPath(); g.moveTo(-S * .1, S * .28); g.lineTo(S * .05, S * .02); g.lineTo(S * .65, S * .02); g.lineTo(S * .85, S * .28); g.lineTo(S * .95, S * .28); g.lineTo(S * .95, S * .42); g.lineTo(-S * .2, S * .42); g.lineTo(-S * .2, S * .28); g.closePath(); g.fill();
+      g.globalCompositeOperation = 'destination-out';
+      g.beginPath(); g.moveTo(S * .1, S * .24); g.lineTo(S * .18, S * .08); g.lineTo(S * .55, S * .08); g.lineTo(S * .68, S * .24); g.closePath(); g.fill();
+      g.globalCompositeOperation = 'source-over';
+      [S * .08, S * .68].forEach(x => { g.beginPath(); g.arc(x, S * .44, S * .13, 0, 6.2832); g.fill(); });
+      g.fillRect(-S * 1.3, S * .58, S * 2.6, Math.max(1, S * .04));
+    } else {
+      const w = S * .82, hh = S * .98;
+      g.beginPath(); g.moveTo(0, -hh / 2); g.lineTo(w / 2, -hh * .36); g.lineTo(w / 2, hh * .02); g.quadraticCurveTo(w / 2, hh * .32, 0, hh / 2); g.quadraticCurveTo(-w / 2, hh * .32, -w / 2, hh * .02); g.lineTo(-w / 2, -hh * .36); g.closePath(); g.fill();
+      g.globalCompositeOperation = 'destination-out'; g.lineWidth = Math.max(1, S * .1);
+      g.beginPath(); g.moveTo(-w * .22, 0); g.lineTo(-w * .04, hh * .16); g.lineTo(w * .25, -hh * .14); g.stroke();
+      g.globalCompositeOperation = 'source-over'; g.lineWidth = Math.max(1, S * .03);
+      [[-S * 1.15, -S * .25], [-S * .95, S * .3], [S * 1.15, -S * .3], [S * .98, S * .28]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, S * .07, 0, 6.2832); g.fill(); g.beginPath(); g.moveTo(x, y); g.lineTo(x > 0 ? w * .55 : -w * .55, y * .4); g.stroke(); });
+    }
+    const d = g.getImageData(0, 0, cols, rows).data, m = new Uint8Array(cols * rows);
+    for (let q = 0; q < m.length; q++) m[q] = d[q * 4 + 3] > 110 ? 1 : 0;
+    return m;
+  }
+
+  timing() {
+    return { I: (this.props.introVh ?? 35) / 100, S: (this.props.stepVh ?? 75) / 100 };
+  }
+
+  initFig() {
+    const host = this.figRef.current;
+    if (!window.QuindCoeFig || !host || !host.clientWidth) { this.tf = setTimeout(() => this.initFig(), 150); return; }
+    host.style.color = '#fff';
+    this.fig = window.QuindCoeFig.crear(host, { paper: '#262626', fills: ['#2c2c2c', '#222222', '#1a1a1a'], shadow: '.55', onSelect: (i) => this.go(i) });
+    this.onFigResize = () => {};
+    window.addEventListener('resize', this.onFigResize);
+    this.measure();
+  }
+
+  setMenu(open) {
+    if (!!this.state.menu === open) return;
+    this.setState({ menu: open });
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  }
+
+  goSec(i) {
+    const el = this.secRef.current; if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY, span = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + span * (i / 2) + 1, behavior: this.RM ? 'auto' : 'smooth' });
+  }
+
+  go(i) {
+    const t = this.trackRef.current; if (!t) return;
+    i = Math.max(0, Math.min(3, i));
+    const { I, S } = this.timing(), H = window.innerHeight;
+    const top = t.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + H * (I + S * (i + .5)), behavior: this.RM ? 'auto' : 'smooth' });
+  }
+
+  measure() {
+    const rl = this.railRef.current, de = document.documentElement;
+    if (rl) rl.style.transform = 'scaleY(' + clamp(window.scrollY / Math.max(1, de.scrollHeight - window.innerHeight)).toFixed(4) + ')';
+    const t = this.trackRef.current;
+    if (!t) return;
+    const r = t.getBoundingClientRect();
+    const H = window.innerHeight || document.documentElement.clientHeight || 900;
+    const st = this.stickyRef.current;
+    const ch = st && st.children[1];
+    if (ch) { const ex = this.RM ? 0 : clamp((H - r.bottom) / (H * .5)); ch.style.filter = ex > .001 ? 'blur(' + (ex * 16).toFixed(2) + 'px) opacity(' + (1 - ex * .9).toFixed(3) + ')' : 'none'; }
+    const { I, S } = this.timing();
+    let u = -r.top / H;
+    if (!Number.isFinite(u)) u = 0;
+    const k = clamp((H - r.top) / H);
+    let c = u < I ? 0 : Math.min(4, 1 + Math.floor((u - I) / S));
+    if (!Number.isFinite(c)) c = 0;
+    this.k = k;
+    const A = clamp((u - I) / S, 0, 4);
+    const barP = c === 0 ? clamp(u / I) * .25 : clamp((A) / 4);
+    const done = -r.bottom + H > 0;
+    const hd = this.headRef.current;
+    const hb = hd ? hd.offsetTop + hd.offsetHeight : 0;
+    const tx = this.textRef.current;
+    const hs = [];
+    if (tx) tx.querySelectorAll('article').forEach(a => {
+      let s = 0; [...a.children].forEach(ch => { s = Math.max(s, ch.offsetTop + ch.offsetHeight); }); hs.push(s);
+    });
+    const entered = this.state.entered ? k > .45 : k > .6;
+    this.transicion(window.scrollY, H, r);
+    if (this.fig) this.fig.actualizar(u, I, S, this.RM);
+    const sig = [entered, c, k.toFixed(3), barP.toFixed(3), done, hb, hs.join(','), window.innerWidth, H, window.scrollY > 40, window.scrollY > 8, k < 1 ? Math.round(window.scrollY / 8) : 'x'].join('|');
+    if (sig === this.lastSig) return;
+    this.lastSig = sig;
+    this.setState(s => ({
+      u, k, c, barP, done, entered, hb, hs: (s.hs || []).join(',') === hs.join(',') ? s.hs : hs, prev: c !== s.c ? s.c : s.prev,
+      w: window.innerWidth, h: H, sy: window.scrollY
+    }));
+  }
+
+  /* Transición del hero a «¿Te suena…?» (cortina «línea»). Tramos en alturas de pantalla (H) desde arriba de la página;
+     Z1 = cuando «¿Te suena…?» está a 0,4 H del borde de arriba, el punto en que se enciende esa sección (k > 0,6):
+     - hero [0, 0,6 H]: el bloque se apaga y sube 52 px (opacidad 1 → 0,25 al 35 % → 0,05 al 70 %);
+     - brecha [B0 = 0,25 H, A1 = 0,75 H]: la onda se abre por la mitad (uAbre en el shader);
+     - línea [B0, Z1]: una línea blanca de 1 px nace en la brecha con un destello, se ensancha difuminada (nunca más angosta que la brecha)
+       y se acelera hasta cubrir la pantalla;
+     - disolución [Z1, Z1 + 0,3 H]: el blanco se desvanece y deja ver «¿Te suena…?» con sus colores y su entrada.
+     Con movimiento reducido no hay línea. */
+  transicion(y, H, r) {
+    const hero = this.heroRef.current, velo = this.veloRef.current;
+    const Z1 = r.top + y - .4 * H, B0 = .25 * H, A1 = Math.min(.75 * H, Z1 - .1 * H);
+    if (hero) {
+      const ph = clamp(y / (.6 * H)), t3 = (p, a, b, c) => p < .35 ? a + (b - a) * p / .35 : p < .7 ? b + (c - b) * (p - .35) / .35 : c;
+      const ho = ph >= 1 ? 0 : t3(ph, 1, .25, .05) * (1 - suave(.7, 1, ph));
+      hero.style.setProperty('--qh-ho', ho.toFixed(3));
+      hero.style.setProperty('--qh-hy', (this.RM ? 0 : t3(ph, 0, -28, -52)).toFixed(1) + 'px');
+      hero.style.pointerEvents = ho > .4 ? '' : 'none';
+    }
+    this.abre = this.RM ? 0 : suave(B0, A1, y);
+    if (!velo) return;
+    const sale = clamp((y - Z1) / (.3 * H)), vis = !this.RM && y > B0 && sale < 1;
+    velo.style.visibility = vis ? 'visible' : 'hidden';
+    if (!vis) return;
+    const lleno = y >= Z1;
+    if (velo.getAttribute('data-lleno') !== (lleno ? '1' : '0')) velo.setAttribute('data-lleno', lleno ? '1' : '0');
+    velo.style.opacity = lleno ? (1 - suave(0, 1, sale)).toFixed(3) : '';
+    if (lleno) return;
+    const e = clamp((y - B0 - .1 * H) / (Z1 - .05 * H - B0 - .1 * H));
+    const nucleo = 1 + .34 * this.abre * H + 1.05 * H * e * e;
+    velo.style.setProperty('--h', Math.min(nucleo, 1.3 * H).toFixed(1) + 'px');
+    velo.style.setProperty('--f', (2 + .18 * H * suave(0, .5, e)).toFixed(1) + 'px');
+    velo.style.setProperty('--g', (.065 * H).toFixed(1) + 'px');
+    velo.style.setProperty('--lo', (suave(B0, B0 + .04 * H, y) * (1 - suave(.1, .4, e))).toFixed(3));
+  }
+
+  initWave() {
+    const host = this.waveRef.current;
+    if (!window.THREE || !host) { this.tw = setTimeout(() => this.initWave(), 120); return; }
+    const THREE = window.THREE;
+    const W = host.clientWidth || innerWidth, H = host.clientHeight || innerHeight;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 200);
+    camera.position.set(0, 8, W < 640 ? 48 : 36); camera.lookAt(0, 0, 0);
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+    catch (e) { return; }
+    renderer.setClearColor(0x000000, 0);
+    renderer.setSize(W, H); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.domElement.style.display = 'block';
+    host.appendChild(renderer.domElement);
+    const mk = (o) => {
+      const pos = new Float32Array(o.cols * o.rows * 3); let i = 0;
+      for (let a = 0; a < o.cols; a++) { const x = (a / (o.cols - 1) - .5) * o.width;
+        for (let b = 0; b < o.rows; b++) { pos[i++] = x; pos[i++] = o.y; pos[i++] = (b / (o.rows - 1) - .5) * o.depth; } }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const m = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 }, uAmplitude: { value: 1 }, uFrequency: { value: 1 }, uSize: { value: o.size }, uPixelRatio: { value: Math.min(devicePixelRatio, 2) },
+          uLayerOffset: { value: o.off }, uGridWidth: { value: o.width }, uGridDepth: { value: o.depth },
+          uColorHigh: { value: new THREE.Color(1, 1, 1) }, uColorLow: { value: new THREE.Color(.22, .22, .22) }, uOpacity: { value: o.op }, uAbre: { value: 0 } } });
+      const pts = new THREE.Points(g, m); scene.add(pts); return pts;
+    };
+    const a = mk({ cols: 150, rows: 58, width: 66, depth: 26, y: 2, off: 0, op: .95, size: .72 });
+    const b = mk({ cols: 130, rows: 44, width: 64, depth: 24, y: -3.2, off: 2.4, op: .65, size: .6 });
+    this.renderer = renderer;
+    const it = { rx: .28, ry: 0, mx: 0, my: 0 };
+    this.onMouse = (e) => { it.mx = (e.clientX / innerWidth - .5) * 2; it.my = (e.clientY / innerHeight - .5) * 2; };
+    window.addEventListener('mousemove', this.onMouse);
+    this.onWaveResize = () => {
+      const w = host.clientWidth, h = host.clientHeight;
+      camera.aspect = w / h; camera.position.z = w < 640 ? 48 : 36; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+    };
+    window.addEventListener('resize', this.onWaveResize);
+    let last = 0, time = 0;
+    const tick = (now) => {
+      this.loop = requestAnimationFrame(tick);
+      const dt = Math.min((now - last) / 1000, .1); last = now;
+      const k = this.k || 0;
+      if (k >= 1) return;
+      if (!this.RM) time += dt;
+      /* la onda se abre hacia la cámara mientras el papel se expande */
+      const o = suave(0, 1, k);
+      a.scale.setScalar(1 + 1.4 * o); b.scale.setScalar(1 + 1.4 * o);
+      camera.position.y = 8 - 4 * o;
+      camera.lookAt(0, 0, 0);
+      a.material.uniforms.uTime.value = time; b.material.uniforms.uTime.value = time * .88;
+      a.material.uniforms.uAbre.value = b.material.uniforms.uAbre.value = this.abre || 0;
+      const tx = .28 + it.my * .08, ty = it.mx * .12;
+      it.rx += (tx - it.rx) * .06; it.ry += (ty - it.ry) * .06;
+      a.rotation.x = b.rotation.x = it.rx; a.rotation.y = b.rotation.y = it.ry;
+      renderer.render(scene, camera);
+    };
+    this.loop = requestAnimationFrame(tick);
+  }
+
+  renderVals() {
+    const { k, w, loaded, c, prev } = this.state;
+    const H = this.state.h || 900, hb = this.state.hb || 0, hs = this.state.hs || [];
+    const { I, S } = this.timing();
+    const wide = w >= 760 && H >= 580, mid = w < 1100, short = H < 760;
+    const ci = Math.max(0, Math.min(3, ((c | 0) || 1) - 1));
+    const pi = prev <= 0 ? 0 : prev - 1;
+    const inB = !!this.state.entered;
+
+    const labelPx = wide ? (short ? .07 : .09) * H : 62;
+    const rule = Math.max((wide ? .38 : .32) * H, hb + labelPx + (wide ? 40 : 24));
+    const hsArr = (this.state.hs || []), hsMax = hsArr.length ? Math.max(...hsArr) : 0;
+    const figMid = ((rule - .08 * H) + H * .97) / 2;
+    const tTop = wide && hsMax ? Math.max(rule + 30, Math.min(H - hsMax - 96, figMid - (hsMax + 68) / 2)) : rule + (wide ? 30 : 20);
+    const L = wide ? {
+      textLeft: '13.9vw', right: '8vw', titleTop: short ? 'calc(74px + 3vh)' : 'calc(96px + 5vh)', titleSize: short ? 'clamp(24px,5vh,40px)' : (mid ? 'clamp(28px,3.6vw,40px)' : 'clamp(32px,3.2vw,60px)'),
+      textW: short ? (mid ? '36vw' : 'min(31vw,460px)') : (mid ? '33vw' : 'min(27vw,440px)'), ruleW: mid ? '47vw' : '41vw', labelRight: mid ? '53vw' : '59vw',
+      figLeft: short ? (mid ? '51vw' : '46vw') : (mid ? '47vw' : '42vw'), figRight: mid ? '6vw' : '7vw', figTop: (rule - .08 * H) + 'px', figBottom: '3vh', figDisp: 'flex'
+    } : {
+      textLeft: '12vw', right: '6vw', titleTop: H < 620 ? '84px' : 'calc(90px + 3vh)', titleSize: H < 620 ? 'clamp(22px,4vw,30px)' : 'clamp(26px,6vw,44px)',
+      textW: '82vw', ruleW: '100%', labelRight: '0',
+      figLeft: '0', figRight: '0', figTop: '0', figBottom: '0', figDisp: 'none'
+    };
+    Object.assign(L, { ruleTop: rule + 'px', labelTop: (rule - labelPx) + 'px', labelH: labelPx + 'px', textTop: tTop + 'px' });
+
+    const cases = CASES.map((v, i) => {
+      const on = i === ci, out = i === pi && !on;
+      return Object.assign({}, v, {
+        op: on ? 1 : 0, tf: on ? 'none' : 'translateY(14px)', pe: on ? 'auto' : 'none', hidden: on ? 'false' : 'true',
+        sel: on ? 'true' : 'false', tabBg: on ? '#fff' : 'transparent', tabFg: on ? '#000' : '#fff',
+        lblOp: on ? 1 : .55, dotBg: on ? '#fff' : 'transparent', dotFg: on ? '#000' : '#fff', aria: 'Ver situación ' + v.n + ': ' + v.layer,
+        go: () => this.go(i), catDisp: 'none',
+        letters: [...v.metric].map((ch, j) => ({
+          c: ch,
+          tf: on ? 'none' : (out || i < ci ? 'translateY(-135%)' : 'translateY(135%)'),
+          delay: (on ? j * 28 : j * 14) + 'ms'
+        }))
+      });
+    });
+    const ent = (on) => ({ op: on ? 1 : 0, tf: on ? 'none' : 'translateY(-24px)' });
+    const secIn = !!this.state.secIn, wideS = w >= 900, sa = this.state.secA || 0;
+    const secs = SECS.map((s, i) => { const on = i === sa; return Object.assign({}, s, {
+      fig: this.secRows[i], hidden: on ? 'false' : 'true', tab: on ? '0' : '-1',
+      go: () => this.goSec(i), dotLabel: 'Ver sector ' + s.name, cur: on ? 'true' : 'false',
+      dotW: on ? '28px' : '8px', dotHit: on ? '44px' : '24px', dotBg: on ? '#141414' : 'rgba(20,20,20,.28)',
+      op: on && secIn ? 1 : 0, tf: on && secIn ? 'none' : (i < sa ? 'translateX(-80px)' : 'translateX(80px)')
+    }); });
+    const capIn = !!this.state.capIn, cb = this.state.cap || 0, capWide = w >= 900;
+    const rise = (on) => ({ op: on ? 1 : 0, tf: on ? 'none' : 'translateY(24px)' });
+    const caps = CAPS.map((c, i) => {
+      const on = i === cb;
+      return Object.assign({}, c, {
+        alt: on ? c.name : '', sel: on ? 'true' : 'false', hidden: on ? 'false' : 'true',
+        op: on ? 1 : .5, ruleS: on && capIn ? 1 : 0, rows: on ? '1fr' : '0fr',
+        arrOp: on ? 1 : 0, arrTf: on ? 'none' : 'translateX(-8px)',
+        clip: on ? 'inset(0 0 0 0)' : (i < cb ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)'),
+        zoom: on ? 'scale(1)' : 'scale(1.06)',
+        panOp: on ? 1 : 0, panTf: on ? 'none' : 'translateY(10px)', pe: on ? 'auto' : 'none',
+        inOp: capIn ? 1 : 0, inTf: capIn ? 'none' : 'translateY(24px)', inDl: (.75 + i * .1) + 's',
+        hover: () => { if ((this.state.cap || 0) !== i) { clearTimeout(this.tFocus); this.setState({ cap: i, capFocusing: true }); this.tFocus = setTimeout(() => this.setState({ capFocusing: false }), 850); } }
+      });
+    });
+    return {
+      trustRef: this.trustRef, trustBgRef: this.trustBgRef,
+      trustBgScale: this.state.trustIn || this.RM ? '1' : '1.12',
+      trustClip: this.state.trustIn || this.RM ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)',
+      trustLine: this.state.trustIn || this.RM ? 1 : 0,
+      trustT: (() => { const v = this.state.trustIn ? 'none' : 'translateY(110%)'; return { a: v, b: v, c: v }; })(),
+      trustL: (() => { const v = { op: this.state.trustIn ? 1 : 0, tf: this.state.trustIn ? 'none' : 'translateY(24px)' }; return { g: v, i: v }; })(),
+      tb: w >= 900
+        ? { l: '9.5vw', r: '30vw', t: '9%', b: '9%', rd: 'block', big: 'clamp(56px,min(7.8vw,17vh),190px)', sm: 'clamp(32px,min(4.6vw,9vh),90px)', cut: 'calc(60.5vw - clamp(24px,3.6vw,64px))', gcp: 'clamp(44px,min(4.6vw,9vh),84px)', istqb: 'clamp(70px,min(7.4vw,15vh),134px)' }
+        : { l: '6vw', r: '6vw', t: '12%', b: '8%', rd: 'block', big: 'clamp(34px,10.5vw,64px)', sm: 'clamp(21px,5.8vw,36px)', cut: '300vw', gcp: '40px', istqb: '64px' },
+      logoRef: this.logoRef, logoIn: rise(!!this.state.logoIn), logoBlur: this.state.logoIn ? 'blur(0)' : 'blur(8px)', logoLine: this.state.logoIn ? 1 : 0,
+      logoWords: ['Aliados', 'que', 'confían', 'en', 'nosotros'].map((w2, j) => ({ w: w2, c: j < 2 ? 'rgba(255,255,255,.5)' : '#fff', tf: this.state.logoIn ? 'none' : 'translateY(105%)', d: (.2 + j * .07).toFixed(2) + 's' })),
+      waveRef: this.waveRef, heroRef: this.heroRef, veloRef: this.veloRef, heroLista: this.state.loaded ? 'si' : 'no', railRef: this.railRef, trackRef: this.trackRef, bannerRef: this.bannerRef, figRef: this.figRef,
+      headRef: this.headRef, textRef: this.textRef,
+      wide: w >= 980, wideLay: wide, narrowLay: !wide,
+      narrowNav: w < 980, ctaDisp: w >= 560 ? 'inline-flex' : 'none',
+      menuExp: this.state.menu ? 'true' : 'false', menuLbl: this.state.menu ? 'Cerrar menú' : 'Abrir menú', menuHidden: this.state.menu ? 'false' : 'true',
+      menuVis: this.state.menu ? 'visible' : 'hidden', menuOp: this.state.menu ? 1 : 0, menuTab: this.state.menu ? '0' : '-1',
+      menuItemTf: this.state.menu ? 'none' : 'translateY(110%)',
+      burgA: this.state.menu ? 'rotate(45deg)' : 'translateY(-4px)', burgB: this.state.menu ? 'rotate(-45deg)' : 'translateY(4px)',
+      toggleMenu: () => this.setMenu(!this.state.menu), closeMenu: () => this.setMenu(false),
+      L,
+      in1: ent(loaded), in2: ent(loaded), in3: ent(loaded),
+      proof: [
+        { lead: '4 Centros de Excelencia (CoE)', rest: 'integrados para dominar todo el ciclo de desarrollo.' },
+        { lead: 'Soluciones críticas', rest: 'probadas en Retail, Sector Financiero, Seguros y Transporte.' },
+        { lead: 'Ingeniería especializada', rest: 'con el respaldo de ser Partner Autorizado de Google Cloud (GCP).' }
+      ].map((o, i) => {
+        const on = !!this.state.bannerIn, stacked = w < 760;
+        return {
+          rest: o.rest,
+          words: o.lead.split(' ').map((w2, j) => ({ w: w2, tf: on ? 'none' : 'translateY(110%) rotate(7deg)', blur: on ? 'blur(0)' : 'blur(6px)', bp: on ? '0% 0' : '100% 0', d: (.35 + i * .18 + j * .07).toFixed(2) + 's', d2: (1.1 + i * .18 + j * .07).toFixed(2) + 's' })),
+          pl: i === 0 || stacked ? '0' : '3.4vw', vdisp: i === 0 || stacked ? 'none' : 'block',
+          line: on ? 1 : 0, op: on ? 1 : 0, tf: on ? 'none' : 'translateY(14px)', blur: on ? 'blur(0)' : 'blur(4px)',
+          d1: (i * .15) + 's', d2: (.25 + i * .15) + 's', d4: (.85 + i * .18) + 's'
+        };
+      }),
+      footRef: this.footRef, footA: rise(!!this.state.footIn), footB: rise(!!this.state.footIn), footCols: w >= 900 ? 'minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.2fr)' : (w >= 480 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)'), footPos: w >= 900 ? 'sticky' : 'relative',
+      foot2: w >= 900 ? { pad: 'clamp(20px,3vw,48px)', bl: '1px solid rgba(255,255,255,.2)', bt: 'none' } : (w >= 480 ? { pad: '0;padding-left:20px', bl: '1px solid rgba(255,255,255,.2)', bt: 'none' } : { pad: '0', bl: 'none', bt: '1px solid rgba(255,255,255,.2)' }),
+      foot3: w >= 900 ? { span: 'auto', pad: 'clamp(20px,3vw,48px)', bl: '1px solid rgba(255,255,255,.2)', bt: 'none' } : { span: '1 / -1', pad: '0', bl: 'none', bt: '1px solid rgba(255,255,255,.2)' }, footColPad: w >= 900 ? 'clamp(20px,3vw,48px)' : '0', footColBorder: w >= 900 ? '1px solid rgba(255,255,255,.2)' : 'none', footFirstBorder: 'none', footColTop: w >= 900 ? 'none' : '1px solid rgba(255,255,255,.2)',
+      secRef: this.secRef, secBgRef: this.secBgRef, secTrackRef: this.secTrackRef, secs, secTrackH: '270vh',
+      secTitleTf: secIn ? 'none' : 'translateY(105%)', secHead: rise(secIn),
+      secGridCols: wideS ? 'minmax(0,1.1fr) minmax(0,.9fr)' : 'minmax(0,1fr)', secFigOrder: '-1', secTextH: wideS ? 'min(52vh,480px)' : 'auto', secFigH: wideS ? 'min(64vh,46vw)' : (H < 720 ? 'min(24vh,70vw)' : 'min(30vh,80vw)'), secClamp: wideS ? 'none' : (H < 720 ? '5' : '7'),
+      secPadTop: wideS ? 'calc(clamp(96px,13vh,132px) + clamp(64px,9vh,96px))' : 'calc(clamp(84px,11vh,120px) + 44px)',
+      secNameSize: wideS ? 'clamp(34px,3.6vw,62px)' : 'clamp(28px,7.5vw,38px)', secTextSize: wideS ? 'clamp(15px,1.05vw,18px)' : '15px',
+      capRef: this.capRef, capCanvasRef: this.capCanvasRef, stickyRef: this.stickyRef, caps, capActive: CAPS[cb], capWide, capNarrow: !capWide,
+      capImgH: capWide ? 'min(68vh, 46vw)' : '62vw',
+      capPadL: w >= 760 ? '13.9vw' : '7vw', capPadR: w >= 760 ? '8vw' : '7vw',
+      capB: rise(capIn), capTitleTf: capIn ? 'none' : 'translateY(105%)',
+      capFocus: (() => { const F = [[16, 26, 68, 46], [26, 6, 68, 44], [6, 32, 68, 44], [26, 32, 68, 44]][cb], [l, t, w2, h2] = F; const fz = !!this.state.capFocusing || !capIn; return { l: l + '%', t: t + '%', w: w2 + '%', h: h2 + '%', clip: 'inset(' + t + '% ' + (100 - l - w2) + '% ' + (100 - t - h2) + '% ' + l + '%)', blur: fz ? 'blur(6px)' : 'blur(0px)', k: fz ? '-14px' : '-6px' }; })(),
+      capRule: capIn ? 1 : 0, capFrame: capIn ? 1 : 0, capWin: capIn ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)',
+      cueOp: (this.state.sy || 0) > 40 ? 0 : 1,
+      navBg: (this.state.sy || 0) > 8 ? (inB ? '#262626' : '#000') : 'rgba(0,0,0,0)',
+      navFilter: 'none',
+      waveOp: k >= 1 ? 0 : (1 - k * k).toFixed(3),
+      wipeR: inB ? '150%' : '0%', wipeDur: inB ? '1.15s' : '.6s',
+      drawP: inB ? 1 : 0, drawDl: inB ? '.3s' : '0s',
+      titleTf: inB ? 'none' : 'translateY(105%)', titleDl: inB ? '.5s' : '0s',
+      chromeOp: inB ? 1 : 0, chromeTf: inB ? 'none' : 'translateY(28px)', chromeDl: inB ? '.25s' : '0s',
+      trackH: `${(I + 4 * S) * 100 + 100}vh`,
+      barP: (this.state.barP || 0).toFixed(4),
+      cases,
+      ctrlTop: (tTop + (hs[ci] || 0) + 24) + 'px',
+      ctrlDisp: wide && !short ? 'flex' : 'none', catRowDisp: wide ? 'block' : 'none', tabsDisp: wide ? 'none' : 'flex',
+      counter: `${CASES[ci].n} / 04`,
+      prev: () => this.go(ci - 1), next: () => this.go(ci + 1),
+      prevOp: ci === 0 ? .3 : 1, nextOp: ci === 3 ? .3 : 1
+    };
+  }
+}
+</script>
+</body>
+</html>
