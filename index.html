@@ -54,8 +54,9 @@ a:hover{color:inherit}
 .qh__prueba li{position:relative;padding-top:clamp(16px,2.4vh,24px);border-top:1px solid rgba(245,245,243,.18);font:400 15px/1.5 'Poppins',sans-serif;color:rgba(245,245,243,.66);transition-property:opacity,transform,color}
 .qh__prueba li:hover{color:rgba(245,245,243,.9)}
 .qh__prueba li::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:#F5F5F3;transition:width .9s cubic-bezier(.65,0,.2,1) .5s}
-.qh[data-lista="si"] .qh__prueba li::before{width:48px}
+.qh[data-lista="si"] .qh__prueba li::before{width:calc(48px + (100% - 48px) * var(--qh-ln,0))}
 .qh[data-lista="si"] .qh__prueba li:hover::before{width:100%;transition-delay:0s}
+.qh.qh-scrolled .qh__prueba li::before{transition:width .18s linear}
 .qh__prueba li:nth-child(2)::before{transition-delay:.65s}.qh__prueba li:nth-child(3)::before{transition-delay:.8s}
 .qh__prueba b{display:block;margin-bottom:8px;color:#F5F5F3;font-weight:600;font-size:clamp(20px,min(1.75vw,3.3vh),30px);line-height:1.12;letter-spacing:-.025em}
 .qh__desliza{display:flex;align-items:center;gap:10px;margin:0;white-space:nowrap;font:400 15px/1.4 'Geist',sans-serif;color:#F5F5F3}
@@ -146,7 +147,7 @@ a:hover{color:inherit}
       </div>
       <div class="qh__pie">
         <ul class="qh__prueba">
-          <li><b>4 Centros de Excelencia (CoE)</b> integrados para dominar todo el ciclo de desarrollo.</li>
+          <li><b>4 Centros de Excelencia</b> integrados para dominar todo el ciclo de desarrollo.</li>
           <li><b>Soluciones críticas</b> probadas en Retail, Sector Financiero, Seguros y Transporte.</li>
           <li><b>Ingeniería especializada</b> con el respaldo de ser Partner Autorizado de Google Cloud (GCP).</li>
         </ul>
@@ -172,7 +173,7 @@ a:hover{color:inherit}
           <h2 id="coe-title" style="margin:0;overflow:hidden;font-weight:500;font-size:{{ L.titleSize }};line-height:1.04;letter-spacing:-.035em;text-wrap:balance;"><span style="display: block; transform: {{ titleTf }}; font-size: 47px; transition: transform .9s cubic-bezier(.2,.8,.2,1) {{ titleDl }};">¿Te suena alguna de estas situaciones?</span></h2>
         </div>
 
-        <div ref="{{ figRef }}" aria-hidden="true" style="position:absolute;left:{{ L.figLeft }};right:{{ L.figRight }};top:{{ L.figTop }};bottom:{{ L.figBottom }};display:{{ L.figDisp }};"></div>
+        <div ref="{{ figRef }}" aria-hidden="true" style="position:absolute;left:{{ L.figLeft }};right:{{ L.figRight }};top:{{ L.figTop }};bottom:{{ L.figBottom }};display:{{ L.figDisp }};transform:scale(.86);transform-origin:100% 45%;"></div>
 
         <div style="position:absolute;left:{{ L.textLeft }};right:{{ L.labelRight }};top:{{ L.labelTop }};height:{{ L.labelH }};">
           <div style="display:{{ catRowDisp }};">
@@ -207,10 +208,10 @@ a:hover{color:inherit}
           </sc-for>
         </div>
 
-        <div style="position:absolute;left:{{ L.textLeft }};top:{{ ctrlTop }};display:{{ ctrlDisp }};align-items:center;gap:14px;transition:top .5s cubic-bezier(.2,.8,.2,1);">
-          <button type="button" onClick="{{ prev }}" aria-label="Situación anterior" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid #fff;border-radius:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;opacity:{{ prevOp }};transition:background .3s,color .3s,opacity .3s;" style-hover="background:#fff;color:#000">←</button>
-          <span style="font:500 12px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.1em;font-variant-numeric:tabular-nums;">{{ counter }}</span>
-          <button type="button" onClick="{{ next }}" aria-label="Situación siguiente" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid #fff;border-radius:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;opacity:{{ nextOp }};transition:background .3s,color .3s,opacity .3s;" style-hover="background:#fff;color:#000">→</button>
+        <div style="position:absolute;left:{{ L.textLeft }};top:{{ ctrlTop }};display:{{ ctrlDisp }};align-items:center;gap:10px;transition:top .5s cubic-bezier(.2,.8,.2,1);">
+          <button type="button" onClick="{{ prev }}" aria-label="Situación anterior" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #fff;border-radius:0;background:transparent;color:#fff;font-size:13px;cursor:pointer;opacity:{{ prevOp }};transition:background .3s,color .3s,opacity .3s;" style-hover="background:#fff;color:#000">←</button>
+          <span style="font:500 10px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.1em;font-variant-numeric:tabular-nums;opacity:.7;">{{ counter }}</span>
+          <button type="button" onClick="{{ next }}" aria-label="Situación siguiente" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #fff;border-radius:0;background:transparent;color:#fff;font-size:13px;cursor:pointer;opacity:{{ nextOp }};transition:background .3s,color .3s,opacity .3s;" style-hover="background:#fff;color:#000">→</button>
         </div>
       </div>
     </div>
@@ -259,7 +260,7 @@ a:hover{color:inherit}
               <div role="tabpanel" aria-hidden="{{ c.hidden }}" style="display:grid;grid-template-rows:{{ c.rows }};transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1);">
                 <div style="overflow:hidden;padding-left:38px;">
                   <p style="margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.82);text-wrap:pretty;">{{ c.text }}</p>
-                  <a href="#" style="display:inline-flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:14px 0 24px;padding:6px 6px 6px 14px;border:1.5px solid #fff;border-radius:0;background:transparent;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#fff;--bi:#000;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="background:#fff;color:#000;--bi:#fff"><span>Explorar capacidades</span><svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+                  <a href="{{ c.href }}" style="display:inline-flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:14px 0 24px;padding:6px 6px 6px 14px;border:1.5px solid #fff;border-radius:0;background:transparent;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#fff;--bi:#000;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="background:#fff;color:#000;--bi:#fff"><span>Explorar capacidades</span><svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
                 </div>
               </div>
             </div>
@@ -307,7 +308,7 @@ a:hover{color:inherit}
             <div role="tabpanel" aria-hidden="{{ c.hidden }}" style="display:grid;grid-template-rows:{{ c.rows }};transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1);">
               <div style="overflow:hidden;padding-left:38px;">
                 <p style="margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.82);text-wrap:pretty;">{{ c.text }}</p>
-                <a href="#" style="display:inline-flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:14px 0 22px;padding:6px 6px 6px 14px;border:1.5px solid #fff;border-radius:0;background:transparent;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#fff;--bi:#000;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="background:#fff;color:#000;--bi:#fff"><span>Explorar capacidades</span><svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+                <a href="{{ c.href }}" style="display:inline-flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:14px 0 22px;padding:6px 6px 6px 14px;border:1.5px solid #fff;border-radius:0;background:transparent;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#fff;--bi:#000;transition:background .3s cubic-bezier(.2,.8,.2,1),color .3s cubic-bezier(.2,.8,.2,1);" style-hover="background:#fff;color:#000;--bi:#fff"><span>Explorar capacidades</span><svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="display:block;flex:none;"><rect width="26" height="26" rx="0" fill="currentColor"></rect><path d="M10 18L15 13L10 8" stroke="var(--bi,#000)" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
               </div>
             </div>
           </div>
@@ -398,7 +399,7 @@ a:hover{color:inherit}
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Desarrollo de software</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Calidad de software</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">DevOps y cloud</a>
-          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Datos y analítica</a>
+          <a href="Data%20IA%20Analytics.dc.html" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Datos y analítica</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Cómo trabajamos con IA</a>
         </nav></div>
       <div style="display:flex;flex-direction:column;padding:clamp(18px,3.2vh,30px) {{ foot2.pad }};border-left:{{ foot2.bl }};border-top:{{ foot2.bt }};">
@@ -433,10 +434,10 @@ const CASES = [
   { n: '04', layer: 'Desarrollo', cat: 'Custom Dev & Software Integration', eyebrow: 'Situación real · Servicios financieros', quote: '“Actualizar una sola funcionalidad nos obliga a apagar el sistema por riesgo a que colapse.”', sol: 'Migramos su sistema monolítico a una arquitectura de micro-frontends, logrando despliegues modulares con alta disponibilidad y cero interrupciones al usuario.', metric: 'Impacto', antes: 'Riesgo constante de caídas', ahora: 'Alta disponibilidad operativa' }
 ];
 const CAPS = [
-  { n: '01', short: 'Desarrollo', name: 'Custom Dev & Software Integration', img: 'assets/export/capDev.jpg', text: 'Creamos software a la medida e integraciones escalables que te liberan de sistemas legados y licencias rígidas, logrando ahorros comprobados de hasta 90% en costos de licenciamiento mediante motores propios.' },
-  { n: '02', short: 'Datos e IA', name: 'Data, AI & Analytics', img: 'assets/export/capData.jpg', text: 'Desplegamos Inteligencia Artificial predictiva, agentes de IA y datos gobernados que eliminan silos y aceleran hasta un 600% tus procesos analíticos sobre una única fuente de verdad lista para decidir.' },
-  { n: '03', short: 'Calidad', name: 'Value Management & Quality Assurance', img: 'assets/export/capQa.jpg', text: 'Automatizamos tus pruebas con IA para eliminar el cuello de botella manual y blindar cada lanzamiento, reduciendo las validaciones de certificación de 4 días a solo 3 minutos.' },
-  { n: '04', short: 'DevOps', name: 'DevOps & Cloud', img: 'assets/export/capOps.jpg', text: 'Modernizamos tu infraestructura en la nube con pipelines automatizados, observabilidad continua y FinOps, acelerando tus salidas a producción de 7 días a 30 minutos con total control financiero.' }
+  { href: '#', n: '01', short: 'Desarrollo', name: 'Custom Dev & Software Integration', img: 'assets/export/capDev.jpg', text: 'Creamos software a la medida e integraciones escalables que te liberan de sistemas legados y licencias rígidas, logrando ahorros comprobados de hasta 90% en costos de licenciamiento mediante motores propios.' },
+  { href: 'Data%20IA%20Analytics.dc.html', n: '02', short: 'Datos e IA', name: 'Data, AI & Analytics', img: 'assets/export/capData.jpg', text: 'Desplegamos Inteligencia Artificial predictiva, agentes de IA y datos gobernados que eliminan silos y aceleran hasta un 600% tus procesos analíticos sobre una única fuente de verdad lista para decidir.' },
+  { href: '#', n: '03', short: 'Calidad', name: 'Value Management & Quality Assurance', img: 'assets/export/capQa.jpg', text: 'Automatizamos tus pruebas con IA para eliminar el cuello de botella manual y blindar cada lanzamiento, reduciendo las validaciones de certificación de 4 días a solo 3 minutos.' },
+  { href: '#', n: '04', short: 'DevOps', name: 'DevOps & Cloud', img: 'assets/export/capOps.jpg', text: 'Modernizamos tu infraestructura en la nube con pipelines automatizados, observabilidad continua y FinOps, acelerando tus salidas a producción de 7 días a 30 minutos con total control financiero.' }
 ];
 const SECS = [
   { n: '01', name: 'Retail', cta: 'Ver casos de retail', text: 'En retail todo se decide antes de abrir las puertas: precios, descuentos y pedidos de compra tienen que estar listos a primera hora, sobre volúmenes enormes de datos. Hemos trabajado en esa carrera contra el reloj, desde procesos nocturnos que mueven cientos de millones de registros hasta salidas a producción que antes tardaban días.' },
@@ -501,6 +502,31 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // transición hacia la página de Data, IA & Analytics: una línea negra cruza la pantalla a la altura del clic
+    // y desde ese punto se abre el blanco con el que empieza esa página; luego se sigue el enlace
+    this.onIrData = (e) => {
+      const a = e.target.closest && e.target.closest('a[href*="Data%20IA%20Analytics"], a[href*="Data IA Analytics"]');
+      if (!a || this.yendo || this.RM || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      if (a.dataset.pasa) { delete a.dataset.pasa; return; }
+      e.preventDefault(); e.stopPropagation(); this.yendo = true;
+      const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
+      const ov = document.createElement('div');
+      ov.setAttribute('aria-hidden', 'true');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none;';
+      ov.innerHTML = '<div style="position:absolute;left:0;right:0;top:' + y + 'px;height:1px;background:#fff;transform:scaleX(0);transform-origin:' + x + 'px 50%;transition:transform .45s cubic-bezier(.65,0,.35,1);"></div>'
+        + '<div style="position:absolute;inset:0;background:#fff;clip-path:circle(0px at ' + x + 'px ' + y + 'px);transition:clip-path .8s cubic-bezier(.76,0,.24,1) .3s;"></div>'
+        + '<div style="position:absolute;left:0;right:0;top:' + y + 'px;height:1px;background:#000;transform:scaleX(0);transform-origin:' + x + 'px 50%;transition:transform .6s cubic-bezier(.65,0,.35,1) .55s;"></div>';
+      document.body.appendChild(ov);
+      const [l1, cir, l2] = ov.children;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        l1.style.transform = 'scaleX(1)'; cir.style.clipPath = 'circle(150vmax at ' + x + 'px ' + y + 'px)'; l2.style.transform = 'scaleX(1)';
+      }));
+      setTimeout(() => {
+        a.dataset.pasa = '1'; a.click();
+        setTimeout(() => { this.yendo = false; ov.remove(); }, 1500);
+      }, 1250);
+    };
+    document.addEventListener('click', this.onIrData, true);
     const b = this.bannerRef.current;
     if (b && 'IntersectionObserver' in window) {
       this.io = new IntersectionObserver((es) => {
@@ -550,6 +576,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    document.removeEventListener('click', this.onIrData, true);
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('keydown', this.onKey);
     document.documentElement.style.overflow = '';
@@ -771,6 +798,8 @@ class Component extends DCLogic {
       const ph = clamp(y / (.6 * H)), t3 = (p, a, b, c) => p < .35 ? a + (b - a) * p / .35 : p < .7 ? b + (c - b) * (p - .35) / .35 : c;
       const ho = ph >= 1 ? 0 : t3(ph, 1, .25, .05) * (1 - suave(.7, 1, ph));
       hero.style.setProperty('--qh-ho', ho.toFixed(3));
+      hero.classList.toggle('qh-scrolled', y > 2);
+      hero.style.setProperty('--qh-ln', (this.RM ? 1 : suave(0, .22 * H, y)).toFixed(4));
       hero.style.setProperty('--qh-hy', (this.RM ? 0 : t3(ph, 0, -28, -52)).toFixed(1) + 'px');
       hero.style.pointerEvents = ho > .4 ? '' : 'none';
     }

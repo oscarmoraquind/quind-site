@@ -163,7 +163,7 @@
           gCalls[i].innerHTML = `<polyline class="l" points="${f(ax + 4)},${f(ay)} ${f(ax + 22)},${f(by)} ${bx - 12},${f(by)}"/><circle cx="${f(ax + 2)}" cy="${f(ay)}" r="2.2"/><circle cx="${bx}" cy="${f(by)}" r="11"/><text class="n" x="${bx}" y="${f(by + 3.5)}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text><text x="${bx + 20}" y="${f(by + 3.5)}">${NOMBRES[i]}</text><rect x="${bx - 14}" y="${f(by - 14)}" width="140" height="28" fill="transparent"/>`;
         }
         const yb = base, yt = base + 3 * paso + TH + 46;
-        const a0 = P(-HALF, yb, HALF), a1 = P(HALF, yb, HALF), off = 26;
+        const a0 = P(-HALF, yb, HALF), a1 = P(HALF, yb, HALF), off = 64;
         const ang = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]) * 180 / Math.PI, nx = -(a1[1] - a0[1]), ny = a1[0] - a0[0], nl = Math.hypot(nx, ny) || 1;
         const ox = nx / nl * off * (ny < 0 ? -1 : 1), oy = ny / nl * off * (ny < 0 ? -1 : 1);
         gAnot.innerHTML = `${L([0, yb - 34, 0], [0, yt, 0], 'axis')}<g class="cota">${pline([[a0[0], a0[1]], [a0[0] + ox * 1.15, a0[1] + oy * 1.15]], 'h')}${pline([[a1[0], a1[1]], [a1[0] + ox * 1.15, a1[1] + oy * 1.15]], 'h')}<line class="h" x1="${f(a0[0] + ox)}" y1="${f(a0[1] + oy)}" x2="${f(a1[0] + ox)}" y2="${f(a1[1] + oy)}"/><text text-anchor="middle" transform="translate(${f((a0[0] + a1[0]) / 2 + ox * 1.45)},${f((a0[1] + a1[1]) / 2 + oy * 1.45)}) rotate(${f(ang)})">4 experiencias · 1 modelo</text></g>`;

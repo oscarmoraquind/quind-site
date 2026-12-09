@@ -1,12 +1,29 @@
 # Quind · sitio (vista previa)
 
-Vista previa estática de la página de inicio de Quind, exportada desde el diseño «Home QUIND».
+Vista previa estática del sitio de Quind, exportada desde el diseño «Desarrollo web QUIND».
 
-- `index.html`: la página. Usa el runtime `support.js`, que carga React 18.3.1 desde unpkg.
+## Páginas
+
+- `index.html`: la página de inicio (página «Home QUIND» del diseño).
+- `Data IA Analytics.dc.html`: la página del CoE de Data, IA & Analytics. La Home la enlaza desde «Explorar capacidades» (Datos e IA) y desde «Datos y analítica» en el pie. Conserva el nombre del diseño para que esos enlaces y la transición al hacer clic funcionen sin cambios.
+
+## Archivos
+
+- `support.js`: el runtime de las páginas; carga React 18.3.1 desde unpkg.
 - `coe-figure.js` y `sector-figure.js`: las ilustraciones de los Centros de Excelencia y de Sectores.
-- `assets/`: logo, imágenes, ilustraciones y logos de aliados.
-- La onda de partículas usa three.js r128 desde cdnjs.
+- `assets/`: logo, imágenes, video, ilustraciones y logos de aliados.
+- La onda de partículas de la Home usa three.js r128 desde cdnjs.
 
-Se publica con GitHub Pages desde la rama `main`, carpeta raíz. La página lleva `noindex` para que los buscadores no la indexen mientras es una vista previa.
+## Cómo se exporta desde el diseño
 
-Para verla en local, sirve la carpeta con cualquier servidor estático (por ejemplo `python3 -m http.server`) y abre `http://localhost:8000`. Abrir `index.html` directo desde el disco no funciona, porque las ilustraciones de Sectores se cargan con `fetch`.
+Los archivos se copian tal cual del diseño (carpeta `project/`), con estos únicos cambios:
+
+1. `Home QUIND.dc.html` se publica como `index.html`, con `lang="es"`, un `<title>`, una meta `description` y `<meta name="robots" content="noindex, nofollow">`.
+2. `Data IA Analytics.dc.html` lleva `lang="es"` y la misma meta `robots`; su enlace de vuelta (`href="Home%20QUIND.dc.html"`) pasa a `href="./"`.
+3. Solo se copian los scripts y las imágenes que usan estas dos páginas.
+
+## Publicación
+
+Se publica con GitHub Pages desde la rama `main`, carpeta raíz. Las páginas llevan `noindex` para que los buscadores no las indexen mientras son una vista previa.
+
+Para verla en local, sirve la carpeta con cualquier servidor estático (por ejemplo `python3 -m http.server`) y abre `http://localhost:8000`. Abrir `index.html` directo desde el disco no funciona, porque algunas ilustraciones se cargan con `fetch`.
