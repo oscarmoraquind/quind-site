@@ -475,8 +475,25 @@ a{color:inherit;text-decoration:none}
   .ft__cols{grid-template-columns:1fr}
   .ft__c{border-left:0;border-top:1px solid rgba(255,255,255,.2);padding-left:0!important}
 }
+.ce__txt{z-index:2}
+.ce__marco{z-index:2}
+@media (max-width:900px){.nf__pasos{display:none}}
 @media (prefers-reduced-motion:reduce){.ce *,.cf *{animation:none!important;transition:none!important}.ce__panel{clip-path:none}}
 @media (prefers-reduced-motion:reduce){.tj *,.tj *::before{animation:none!important;transition:none!important}}
+/* Filosofía: el recorrido en tres pasos se lee arriba (ícono + barra) y cada nota repite su ícono, el mismo lenguaje del dibujo */
+.nf__pasos{position:absolute;z-index:4;left:50%;top:calc(var(--pt) + clamp(2.6rem,4.8vw,5.2rem) + 1.4vh);transform:translateX(-50%);display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.nf__pasos li{display:flex;align-items:center;gap:8px;opacity:.35;transition:opacity .6s}
+.nf__pasos li[data-on="si"]{opacity:.7}.nf__pasos li[data-act="si"]{opacity:1}
+.nf__barra{position:relative;width:clamp(48px,5vw,84px);height:2px;background:rgba(235,235,235,.2);overflow:hidden}
+.nf__barra b{position:absolute;inset:0;background:#EBEBEB;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.65,0,.2,1) .3s}
+.nf__pasos li[data-on="si"] .nf__barra b{transform:none}
+.nf__ico{display:inline-block;flex:none;width:24px;height:24px;background:no-repeat center/contain}
+.nf__ico[data-k="0"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23EBEBEB' stroke-width='1.3'%3E%3Cpath d='M14 6l11 6-11 6-11-6z' stroke-dasharray='2.2 2'/%3E%3Cpath d='M8.5 12l5.5 3 5.5-3'/%3E%3C/svg%3E")}.nf__ico[data-k="1"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23EBEBEB' stroke-width='1.3'%3E%3Cpath d='M14 3l10 5.5v11L14 25 4 19.5v-11z'/%3E%3Cpath d='M4 8.5L14 14l10-5.5M14 14v11'/%3E%3C/svg%3E")}.nf__ico[data-k="2"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23EBEBEB' stroke-width='1.3'%3E%3Cpath d='M6 20L14 7l8 13H6z'/%3E%3Crect x='3.5' y='17.5' width='5' height='5' fill='%23EBEBEB'/%3E%3Crect x='11.5' y='4.5' width='5' height='5' fill='%23EBEBEB'/%3E%3Crect x='19.5' y='17.5' width='5' height='5' fill='%23EBEBEB'/%3E%3C/svg%3E")}
+.nf__nombre{display:flex;align-items:center;gap:.4em}
+.nf__nombre .nf__ico{width:.8em;height:.8em}
+.nf__nota--der .nf__nombre{justify-content:flex-end}
+.nf__nota[data-on="si"][data-act="no"]{opacity:.42}
+.nf__nota[data-act="si"] .rot{height:2px}
 @media (prefers-reduced-motion:reduce){.nf *,.nf *::before,.nf *::after,.pm *,.pm *::before,.pm *::after{transition:none!important;animation:none!important}}
 @media (max-width:900px){
   .dh__principal{font-size:6.4vw}
@@ -519,7 +536,7 @@ a{color:inherit;text-decoration:none}
   <section ref="{{ heroRef }}" class="dh" data-in="{{ heroIn }}" data-b="{{ heroB }}" data-screen-label="01 Hero Data" aria-labelledby="dh-titulo">
     <div ref="{{ mediaRef }}" class="dh__media" aria-hidden="true">
       <div class="dh__scene">
-        <video ref="{{ videoRef }}" class="dh__video" src="assets/data/data-ciudad-loop.mp4" poster="assets/data/data-ciudad-poster.jpg" muted="" autoplay="" loop="" playsinline="" preload="auto"></video>
+        <video ref="{{ videoRef }}" class="dh__video" src="assets/data/data-ciudad-loop.mp4" poster="assets/data/data-ciudad-poster.jpg" muted autoplay loop playsinline preload="auto"></video>
       </div>
     </div>
     <canvas ref="{{ lineasRef }}" class="dh__lineas" aria-hidden="true"></canvas>
@@ -551,6 +568,7 @@ a{color:inherit;text-decoration:none}
     <div ref="{{ nfFijaRef }}" class="nf__fija">
       <span class="nf__reg" aria-hidden="true" style="left:2.2vw;top:calc(88px + 1.6vh);"></span><span class="nf__reg" aria-hidden="true" style="right:2.2vw;top:calc(88px + 1.6vh);"></span><span class="nf__reg" aria-hidden="true" style="left:2.2vw;bottom:1.6vh;"></span><span class="nf__reg" aria-hidden="true" style="right:2.2vw;bottom:1.6vh;"></span>
       <h2 id="nf-titulo" class="nf__titulo" aria-label="Nuestra Filosofía"><sc-for list="{{ nfWords }}" as="wd" hint-placeholder-count="2"><span class="dh__w" aria-hidden="true"><span style="transition-delay:{{ wd.d }};">{{ wd.w }}</span></span> </sc-for></h2>
+      <ol class="nf__pasos" aria-hidden="true"><sc-for list="{{ pasos }}" as="it" hint-placeholder-count="3"><li data-on="{{ it.on }}" data-act="{{ it.act }}"><i class="nf__ico" data-k="{{ it.k }}"></i><span class="nf__barra"><b></b></span></li></sc-for></ol>
       <div ref="{{ nfDer0 }}" class="nf__lienzo" aria-hidden="true">
         <svg ref="{{ nfGrafRef }}" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet">
           <sc-for list="{{ iso.grid }}" as="z" hint-placeholder-count="10"><path class="grid" d="{{ z.d }}"></path></sc-for>
@@ -567,9 +585,9 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="nf__notas">
       <sc-for list="{{ pasos }}" as="it" hint-placeholder-count="3">
-        <article ref="{{ it.ref }}" class="{{ it.cls }}" data-on="{{ it.on }}">
+        <article ref="{{ it.ref }}" class="{{ it.cls }}" data-on="{{ it.on }}" data-act="{{ it.act }}">
           <span class="rot" aria-hidden="true"></span>
-          <h3 class="nf__nombre">{{ it.nombre }}</h3>
+          <h3 class="nf__nombre"><i class="nf__ico" data-k="{{ it.k }}" aria-hidden="true"></i>{{ it.nombre }}</h3>
           <p class="nf__desc">{{ it.desc }}</p>
         </article>
       </sc-for>
@@ -915,16 +933,33 @@ class Component extends DCLogic {
       // 5. Pilares: sección visible y pilar activo
       const pm = this.pmRef.current;
       if (pm) {
-        const q = pm.getBoundingClientRect();
+        const q0 = pm.getBoundingClientRect(), ty = this.pmTy || 0;
+        const q = { top: q0.top - ty, bottom: q0.bottom - ty, height: q0.height };
         const pinW = q.top < VH * .5 && q.bottom > VH * .3;
         if (pinW !== st.pmIn) this.setState({ pmIn: pinW });
-        // transición «tarjeta que sube» (la misma del hero → Filosofía): los pilares suben sobre Filosofía, que se aleja y oscurece
-        const pc2 = this.RM ? (q.top < VH * .5 ? 1 : 0) : clamp(1 - q.top / VH), ec2 = 1 - Math.pow(1 - pc2, 3);
-        const rad = q.top > 0 && q.top < VH ? ((1 - ec2) * 28).toFixed(1) + 'px ' + ((1 - ec2) * 28).toFixed(1) + 'px 0 0' : '';
-        if (pm.style.borderRadius !== rad) { pm.style.borderRadius = rad; pm.style.boxShadow = rad ? '0 -30px 80px rgba(255,255,255,.45)' : ''; }
+        // transición «portal»: la cámara entra al nodo central de la red de Filosofía y desde ese punto se abre
+        // un círculo con los pilares; mientras dura, los pilares se quedan quietos en pantalla
         const fjn = this.nfFijaRef.current;
-        if (fjn && wide && q.top < VH && q.top > -2) { fjn.style.transform = 'scale(' + (1 - .07 * ec2).toFixed(4) + ')'; fjn.style.transformOrigin = '50% 60%'; fjn.style.filter = 'brightness(' + (1 - .55 * ec2).toFixed(3) + ')'; }
-        else if (fjn && fjn.style.filter && q.top >= VH) { fjn.style.filter = ''; }
+        if (wide && !this.RM && q.top > 0 && q.top < VH) {
+          const u = clamp(1 - q.top / VH), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+          if (!this.nfNodo || !this.nfNodo.isConnected) {
+            const g = this.nfGrafRef.current, ns = g ? [...g.querySelectorAll('.red .no')] : [];
+            const bb = g && g.getBoundingClientRect();
+            this.nfNodo = ns.sort((m, n) => { const a1 = m.getBoundingClientRect(), b1 = n.getBoundingClientRect(); const cx = bb.left + bb.width / 2, cy = bb.top + bb.height * .45; return Math.hypot(a1.left - cx, a1.top - cy) - Math.hypot(b1.left - cx, b1.top - cy); })[0];
+          }
+          let cx = innerWidth / 2, cy = VH * .45;
+          if (this.nfNodo && fjn) { const nb = this.nfNodo.getBoundingClientRect(), fb = fjn.getBoundingClientRect(), sc = fb.width / fjn.offsetWidth || 1; cx = fb.left + (nb.left + nb.width / 2 - fb.left) / sc; cy = fb.top + (nb.top + nb.height / 2 - fb.top) / sc; }
+          if (this.nfC && Math.abs(this.nfC[0] - cx) < 200) { cx = this.nfC[0]; cy = this.nfC[1]; } else this.nfC = [cx, cy];
+          const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, VH - cy)) * e;
+          this.pmTy = -q.top;
+          pm.style.transform = 'translate3d(0,' + (-q.top).toFixed(1) + 'px,0)';
+          pm.style.clipPath = 'circle(' + Math.max(0, R).toFixed(1) + 'px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
+          if (fjn) { fjn.style.transformOrigin = cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px'; fjn.style.transform = 'scale(' + (1 + 1.4 * e).toFixed(4) + ')'; fjn.style.filter = 'blur(' + (6 * e).toFixed(2) + 'px)'; }
+        } else {
+          if (this.pmTy) { this.pmTy = 0; pm.style.transform = ''; pm.style.clipPath = ''; }
+          if (q.top >= VH) this.nfC = null;
+          if (fjn && fjn.style.transform) { fjn.style.transform = ''; fjn.style.filter = ''; }
+        }
         // detalle: seis paneles (dos por pilar) que pasan en horizontal con el scroll, con pausa en cada uno
         const NP = this.pmPan.length;
         const pp = clamp(-q.top / Math.max(1, q.height - VH));
@@ -1180,7 +1215,7 @@ class Component extends DCLogic {
       ['Construir', 'Creamos infraestructura robusta y escalable que democratiza el acceso y elimina silos de información.'],
       ['Aplicar inteligencia', 'Transformamos datos en predicciones, optimizaciones y automatización que impactan directamente el negocio.']
     ].map(([nombre, desc], i) => { const N = this.NOTAS[i]; return {
-      nombre, desc, ref: this.nfItems[i], on: i < vis ? 'si' : 'no', cls: 'nf__nota',
+      nombre, desc, ref: this.nfItems[i], on: i < vis ? 'si' : 'no', act: nfIn && i === na ? 'si' : 'no', k: String(i), cls: 'nf__nota',
       guia: 'M' + N.ax + ',' + N.ay + ' L' + N.ex + ',' + N.ey + ' L' + N.lx + ',' + N.ly, ax: N.ax - 2, ay: N.ay - 2
     }; });
     const pa = this.state.pmA || 0, pv = this.state.pmV || [];
