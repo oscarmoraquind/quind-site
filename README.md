@@ -5,7 +5,10 @@ Vista previa estática del sitio de Quind, exportada desde el diseño «Desarrol
 ## Páginas
 
 - `index.html`: la página de inicio (página «Home QUIND» del diseño).
-- `Data IA Analytics.dc.html`: la página del CoE de Data, IA & Analytics. La Home la enlaza desde «Explorar capacidades» (Datos e IA) y desde «Datos y analítica» en el pie. Conserva el nombre del diseño para que esos enlaces y la transición al hacer clic funcionen sin cambios.
+- `Data IA Analytics.dc.html`: la página del CoE de Data, IA & Analytics. La Home la enlaza desde «Explorar capacidades» (Datos e IA) y desde «Datos y analítica» en el pie.
+- `DevOps Cloud.dc.html`: la página del CoE de DevOps & Cloud. La Home la enlaza desde «Explorar capacidades» (DevOps) y desde «DevOps y cloud» en el pie.
+
+Las páginas de los CoE conservan el nombre del diseño para que esos enlaces y las transiciones al hacer clic funcionen sin cambios.
 
 ## Archivos
 
@@ -19,8 +22,8 @@ Vista previa estática del sitio de Quind, exportada desde el diseño «Desarrol
 Los archivos se copian tal cual del diseño (carpeta `project/`), con estos únicos cambios:
 
 1. `Home QUIND.dc.html` se publica como `index.html`, con `lang="es"`, un `<title>`, una meta `description` y `<meta name="robots" content="noindex, nofollow">`.
-2. `Data IA Analytics.dc.html` lleva `lang="es"` y la misma meta `robots`; su enlace de vuelta (`href="Home%20QUIND.dc.html"`) pasa a `href="./"`.
-3. Solo se copian los scripts y las imágenes que usan estas dos páginas.
+2. Cada página de CoE lleva `lang="es"` y la misma meta `robots`; su enlace de vuelta (`href="Home%20QUIND.dc.html"`) pasa a `href="./"`.
+3. Solo se copian los scripts y las imágenes que usan las páginas publicadas.
 
 ## Publicación
 
