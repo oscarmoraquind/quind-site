@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="b45bd0d5-9653-433b-88d0-7ab53b62718c"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevOps &amp; Cloud · Quind</title>
-<meta name="robots" content="noindex, nofollow">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -227,6 +226,63 @@ p,li{text-wrap:pretty}
 }
 .ft{z-index:6}
 
+/* Caso de éxito */
+.ce{position:relative;background:#EDEDEB;color:#0A0A0C;padding:0 7vw clamp(64px,10vh,120px)}
+.ce__frase{margin:0 0 clamp(48px,9vh,110px);max-width:21em;font:600 clamp(1.8rem,3.3vw,3.5rem)/1.12 'Poppins',sans-serif;letter-spacing:-.035em}
+.ce__w{color:rgba(10,10,12,.16);transition:color .35s}
+.ce__w[data-on="si"]{color:#0A0A0C}
+.ce__paneles{display:flex;gap:clamp(10px,1vw,16px);height:min(78vh,760px)}
+.ce__panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#0A0A0C;color:#F5F5F3;cursor:pointer;transition:flex-grow .9s cubic-bezier(.76,0,.24,1);clip-path:inset(100% 0 0 0);transition:flex-grow .9s cubic-bezier(.76,0,.24,1),clip-path 1.3s cubic-bezier(.76,0,.24,1) var(--d)}
+.ce[data-in="si"] .ce__panel{clip-path:inset(0)}
+.ce__panel[data-on="si"]{flex-grow:1.9}
+.ce__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.72);transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1),filter .9s}
+.ce[data-in="si"] .ce__img{transform:scale(1.04)}
+.ce__panel[data-on="si"] .ce__img{transform:scale(1);filter:grayscale(1) contrast(1.1) brightness(.82)}
+.ce__velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.15) 0%,rgba(10,10,12,0) 35%,rgba(10,10,12,.82) 100%)}
+.ce__marco{position:absolute;inset:clamp(16px,2vw,28px)}
+.ce__marco i{position:absolute;width:16px;height:16px;border:0 solid #F5F5F3;transform:scale(0);transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .8s)}
+.ce__marco .a{left:0;top:0;border-width:1.5px 0 0 1.5px;transform-origin:0 0}.ce__marco .b{right:0;top:0;border-width:1.5px 1.5px 0 0;transform-origin:100% 0}
+.ce__marco .c{left:0;bottom:0;border-width:0 0 1.5px 1.5px;transform-origin:0 100%}.ce__marco .d{right:0;bottom:0;border-width:0 1.5px 1.5px 0;transform-origin:100% 100%}
+.ce[data-in="si"] .ce__marco i{transform:none}
+.ce__regla{position:absolute;left:clamp(16px,2vw,28px);right:clamp(16px,2vw,28px);top:clamp(16px,2vw,28px);height:8px;background:repeating-linear-gradient(90deg,rgba(245,245,243,.55) 0 1px,transparent 1px 24px);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.65,0,.2,1) calc(var(--d) + .6s)}
+.ce[data-in="si"] .ce__regla{transform:none}
+.ce__guia{position:absolute;left:0;right:0;top:38%;height:1px;background:rgba(245,245,243,.35);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.65,0,.2,1) calc(var(--d) + .9s)}
+.ce__guia::after{content:"";position:absolute;left:62%;top:-60px;width:1px;height:120px;background:rgba(245,245,243,.25)}
+.ce[data-in="si"] .ce__guia{transform:none}
+.ce__cruz{position:absolute;left:62%;top:38%;width:18px;height:18px;margin:-9px 0 0 -9px;opacity:0;transition:opacity .5s calc(var(--d) + 1.6s)}
+.ce__cruz::before,.ce__cruz::after{content:"";position:absolute;background:#F5F5F3}
+.ce__cruz::before{left:8.5px;top:0;width:1px;height:18px}.ce__cruz::after{top:8.5px;left:0;width:18px;height:1px}
+.ce[data-in="si"] .ce__cruz{opacity:1}
+.ce__scan{position:absolute;top:0;bottom:0;left:0;width:1px;background:#F5F5F3;box-shadow:0 0 18px 2px rgba(245,245,243,.45);opacity:0}
+.ce__panel[data-on="si"] .ce__scan{animation:ceScan 5.5s cubic-bezier(.45,0,.55,1) 1.2s infinite}
+@keyframes ceScan{0%{left:0;opacity:0}8%{opacity:.85}50%{left:100%;opacity:.85}58%,100%{left:100%;opacity:0}}
+.ce__txt{position:absolute;left:clamp(28px,3.4vw,56px);right:clamp(96px,9vw,140px);bottom:clamp(28px,4.6vh,56px);display:flex;flex-direction:column;gap:14px}
+.ce__t{margin:0;max-width:16em;font:600 clamp(1.5rem,2.3vw,2.6rem)/1.06 'Poppins',sans-serif;letter-spacing:-.035em;transition:font-size .6s}
+.ce__p{margin:0;max-width:34em;font:400 clamp(.98rem,1.05vw,1.12rem)/1.55 'Poppins',sans-serif;color:rgba(245,245,243,.82);max-height:0;opacity:0;overflow:hidden;transform:translateY(10px);transition:max-height .7s cubic-bezier(.2,.8,.2,1),opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ce__panel[data-on="si"] .ce__p{max-height:12em;opacity:1;transform:none;transition-delay:.35s}
+.ce__panel:not([data-on="si"]) .ce__t{font-size:clamp(1.2rem,1.6vw,1.7rem)}
+/* todo el panel es el enlace; el botón queda como señal visual */
+.ce__ir{position:absolute;inset:0;z-index:3;display:block;color:#F5F5F3;--fg:#0A0A0C}
+.ce__ir:focus-visible{outline:2px solid #0A0A0C;outline-offset:4px}
+.ce__btn{position:absolute;right:clamp(28px,3.4vw,56px);bottom:clamp(28px,4.6vh,56px);display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ce__btn svg{display:block;width:clamp(40px,3.4vw,52px);height:auto}
+.ce__panel:hover .ce__btn,.ce__ir:focus-visible .ce__btn{transform:translate(4px,-4px)}
+/* Caso de éxito (como en Data): un panel con la foto, marco técnico y escáner; todo el panel lleva al caso */
+.ce__paneles{height:min(74vh,720px)}
+.ce__ojo{display:block;margin:0 0 10px;font:500 clamp(.85rem,.95vw,1rem)/1 'Poppins',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,245,243,.75)}
+.ce__t{font-size:clamp(2rem,4vw,4.4rem)!important;max-width:12em}
+.ce__img{object-position:50% 55%}
+.ce__txt{z-index:2}.ce__marco{z-index:2}
+@media (max-width:900px){
+  .ce__paneles{flex-direction:column;height:auto}
+  .ce__panel{flex:none;height:72vh;min-height:460px}
+  .ce__p{max-height:none;opacity:1;transform:none}
+  .ce__panel:not([data-on="si"]) .ce__t{font-size:clamp(1.5rem,6vw,2rem)}
+  .ce__txt{right:84px}
+  .ce{padding:0 6vw 72px}
+}
+@media (prefers-reduced-motion:reduce){.ce *{animation:none!important;transition:none!important}.ce__panel{clip-path:none}}
+
 /* Menú: toma el tono del bloque que tiene debajo (gris, negro o claro) */
 .hd{background:var(--hd-bg,#2A2A2E);transition:background .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
 .hd__logo{transition:filter .45s}
@@ -263,7 +319,7 @@ p,li{text-wrap:pretty}
   </div>
 
   <header ref="{{ hdRef }}" class="hd" data-tono="oscuro" style="position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 7vw;">
-    <a href="./" aria-label="Quind, ir al inicio" style="display:block;flex:none;">
+    <a href="Home%20QUIND.dc.html" aria-label="Quind, ir al inicio" style="display:block;flex:none;">
       <img class="hd__logo" src="assets/quind-logo-blanco.png" alt="Quind" style="display:block;height:36px;width:auto;">
     </a>
     <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
@@ -361,6 +417,25 @@ p,li{text-wrap:pretty}
     <div class="hr__cinta"><ul class="hr__fila"><li class="hr__it"><span class="hr__logo" style="width:9.264em;height:2.108em;--m:url(assets/devops/logos/docker.png)" aria-hidden="true"></span><span class="hr__nom">Docker</span></li><li class="hr__it"><span class="hr__logo" style="width:10.740em;height:1.819em;--m:url(assets/devops/logos/k8s.png)" aria-hidden="true"></span><span class="hr__nom">Kubernetes</span></li><li class="hr__it"><span class="hr__logo" style="width:10.390em;height:1.880em;--m:url(assets/devops/logos/azure.png)" aria-hidden="true"></span><span class="hr__nom">Azure DevOps</span></li><li class="hr__it"><span class="hr__logo" style="width:5.140em;height:3.920em;--m:url(assets/devops/logos/gha.png)" aria-hidden="true"></span><span class="hr__nom">Github Actions</span></li><li class="hr__it"><span class="hr__logo" style="width:7.930em;height:2.463em;--m:url(assets/devops/logos/jenkins.png)" aria-hidden="true"></span><span class="hr__nom">Jenkins</span></li><li class="hr__it"><span class="hr__logo" style="width:9.009em;height:2.168em;--m:url(assets/devops/logos/terraform.png)" aria-hidden="true"></span><span class="hr__nom">Terraform</span></li><li class="hr__it"><span class="hr__logo" style="width:8.042em;height:2.429em;--m:url(assets/devops/logos/owasp.png)" aria-hidden="true"></span><span class="hr__extra">ZAP</span><span class="hr__nom">OWASP ZAP</span></li><li class="hr__it"><span class="hr__logo" style="width:6.270em;height:1.994em;--m:url(assets/devops/logos/clair.png)" aria-hidden="true"></span><span class="hr__nom">Clair</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:9.264em;height:2.108em;--m:url(assets/devops/logos/docker.png)" aria-hidden="true"></span><span class="hr__nom">Docker</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:10.740em;height:1.819em;--m:url(assets/devops/logos/k8s.png)" aria-hidden="true"></span><span class="hr__nom">Kubernetes</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:10.390em;height:1.880em;--m:url(assets/devops/logos/azure.png)" aria-hidden="true"></span><span class="hr__nom">Azure DevOps</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:5.140em;height:3.920em;--m:url(assets/devops/logos/gha.png)" aria-hidden="true"></span><span class="hr__nom">Github Actions</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:7.930em;height:2.463em;--m:url(assets/devops/logos/jenkins.png)" aria-hidden="true"></span><span class="hr__nom">Jenkins</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:9.009em;height:2.168em;--m:url(assets/devops/logos/terraform.png)" aria-hidden="true"></span><span class="hr__nom">Terraform</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:8.042em;height:2.429em;--m:url(assets/devops/logos/owasp.png)" aria-hidden="true"></span><span class="hr__extra">ZAP</span><span class="hr__nom">OWASP ZAP</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:6.270em;height:1.994em;--m:url(assets/devops/logos/clair.png)" aria-hidden="true"></span><span class="hr__nom">Clair</span></li></ul></div>
     <div class="hr__cinta hr__cinta--b"><ul class="hr__fila"><li class="hr__it"><span class="hr__logo" style="width:2.328em;height:3.675em;--m:url(assets/devops/logos/grype.png)" aria-hidden="true"></span><span class="hr__nom">Grype</span></li><li class="hr__it"><span class="hr__logo" style="width:9.948em;height:1.963em;--m:url(assets/devops/logos/infracost.png)" aria-hidden="true"></span><span class="hr__nom">Infracost</span></li><li class="hr__it"><span class="hr__logo" style="width:3.033em;height:3.500em;--m:url(assets/devops/logos/helm.png)" aria-hidden="true"></span><span class="hr__nom">Helm</span></li><li class="hr__it"><span class="hr__logo" style="width:7.820em;height:2.498em;--m:url(assets/devops/logos/sonar.png)" aria-hidden="true"></span><span class="hr__nom">Sonar</span></li><li class="hr__it"><span class="hr__logo" style="width:3.422em;height:3.500em;--m:url(assets/devops/logos/grafana.png)" aria-hidden="true"></span><span class="hr__nom">Grafana</span></li><li class="hr__it"><span class="hr__logo" style="width:9.401em;height:2.334em;--m:url(assets/devops/logos/prometheus.png)" aria-hidden="true"></span><span class="hr__nom">Prometheus</span></li><li class="hr__it"><span class="hr__logo" style="width:6.030em;height:3.571em;--m:url(assets/devops/logos/loki.png)" aria-hidden="true"></span><span class="hr__nom">Loki</span></li><li class="hr__it"><span class="hr__solo">Tempo</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:2.328em;height:3.675em;--m:url(assets/devops/logos/grype.png)" aria-hidden="true"></span><span class="hr__nom">Grype</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:9.948em;height:1.963em;--m:url(assets/devops/logos/infracost.png)" aria-hidden="true"></span><span class="hr__nom">Infracost</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:3.033em;height:3.500em;--m:url(assets/devops/logos/helm.png)" aria-hidden="true"></span><span class="hr__nom">Helm</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:7.820em;height:2.498em;--m:url(assets/devops/logos/sonar.png)" aria-hidden="true"></span><span class="hr__nom">Sonar</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:3.422em;height:3.500em;--m:url(assets/devops/logos/grafana.png)" aria-hidden="true"></span><span class="hr__nom">Grafana</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:9.401em;height:2.334em;--m:url(assets/devops/logos/prometheus.png)" aria-hidden="true"></span><span class="hr__nom">Prometheus</span></li><li class="hr__it" aria-hidden="true"><span class="hr__logo" style="width:6.030em;height:3.571em;--m:url(assets/devops/logos/loki.png)" aria-hidden="true"></span><span class="hr__nom">Loki</span></li><li class="hr__it" aria-hidden="true"><span class="hr__solo">Tempo</span></li></ul></div>
   </section>
+  <!-- Caso de éxito -->
+  <section ref="{{ ceRef }}" class="ce" data-in="{{ ceIn }}" data-screen-label="04b Caso de éxito" aria-label="Caso de éxito">
+    <div class="ce__paneles">
+      <article class="ce__panel" data-on="si" style="--d:0s;">
+        <img class="ce__img" src="assets/devops/caso-flypass.jpg" alt="" loading="lazy">
+        <span class="ce__velo" aria-hidden="true"></span>
+        <span class="ce__marco" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span>
+        <span class="ce__regla" aria-hidden="true"></span>
+        <span class="ce__guia" aria-hidden="true"></span>
+        <span class="ce__cruz" aria-hidden="true"></span>
+        <span class="ce__scan" aria-hidden="true"></span>
+        <div class="ce__txt">
+          <h3 class="ce__t"><span class="ce__ojo">Caso de éxito:</span>Observabilidad 360 con DevOps</h3>
+        </div>
+        <a class="ce__ir" href="https://drive.google.com/file/d/1yWW6pj6MKeN99bcXk0SlEk5DGJ1H6Agu/view?usp=sharing" target="_blank" rel="noopener" aria-label="Ver el caso de éxito: Observabilidad 360 con DevOps (se abre en una pestaña nueva)"><span class="ce__btn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" fill="currentColor"></rect><path d="M9.5 16.5L16.5 9.5M11 9.5h5.5V15" stroke="var(--fg,#0A0A0C)" stroke-width="1.6" stroke-linecap="square"></path></svg></span></a>
+      </article>
+    </div>
+  </section>
+
 
   <!-- Cierre: la cifra y el botón, como en Data -->
   <section ref="{{ cfRef }}" class="cf" data-in="{{ cfIn }}" data-screen-label="05 Cierre" aria-labelledby="cf-titulo">
@@ -399,7 +474,7 @@ p,li{text-wrap:pretty}
       <div style="display:flex;flex-direction:column;padding:clamp(18px,3.2vh,30px) 0 clamp(18px,3.2vh,30px) clamp(20px,3vw,48px);" class="ft__c">
         <p style="display:flex;align-items:baseline;gap:12px;margin:0 0 clamp(12px,2vh,18px);"><span style="font-weight:500;font-size:15px;letter-spacing:-.02em;color:#fff;">Nosotros</span></p>
         <nav aria-label="Nosotros" style="display:flex;flex-direction:column;gap:8px;">
-          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Nosotros</a>
+          <a href="Nosotros.dc.html" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Nosotros</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Casos de éxito</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Industrias</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Contacto</a>
@@ -426,7 +501,7 @@ class Component extends DCLogic {
   state = { w: window.innerWidth || 1440, dvIn: false, dvB: false, flA: 0 };
   railRef = React.createRef(); pistaRef = React.createRef(); sombraRef = React.createRef();
   circRef = React.createRef(); veloRef = React.createRef(); tituloRef = React.createRef(); flRef = React.createRef(); flBars = [React.createRef(), React.createRef(), React.createRef()];
-  clRef = React.createRef(); clTrackRef = React.createRef(); clProgRef = React.createRef(); clSl = [React.createRef(), React.createRef(), React.createRef()]; hrRef = React.createRef(); cfRef = React.createRef(); finRef = React.createRef(); hdRef = React.createRef();
+  clRef = React.createRef(); clTrackRef = React.createRef(); clProgRef = React.createRef(); clSl = [React.createRef(), React.createRef(), React.createRef()]; hrRef = React.createRef(); cfRef = React.createRef(); finRef = React.createRef(); hdRef = React.createRef(); ceRef = React.createRef();
 
   componentDidMount() {
     this.RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -537,6 +612,7 @@ class Component extends DCLogic {
           if (hd.dataset.tono !== tono) hd.dataset.tono = tono;
         }
       }
+      const ce = this.ceRef.current; if (ce && !this.state.ceIn && ce.getBoundingClientRect().top < H * .8) this.setState({ ceIn: true });
       const cf = this.cfRef.current;
       if (cf && !this.state.cfIn && cf.getBoundingClientRect().top < H * .9) this.setState({ cfIn: true });
       const hr = this.hrRef.current;
@@ -720,7 +796,7 @@ class Component extends DCLogic {
       devLetras: [...'DevOps'].map((c, i) => ({ c, d: (.1 + i * .06).toFixed(2) + 's' })),
       cfRef: this.cfRef, cfIn: this.state.cfIn ? 'si' : 'no',
       cfWords: 'Reduce hasta un 40% los costos de infraestructura y elimina los cuellos de botella operativos.'.split(' ').map((x, i) => ({ w: x, d: (.08 + i * .05).toFixed(2) + 's' })),
-      clRef: this.clRef, hrRef: this.hrRef, finRef: this.finRef, hdRef: this.hdRef, hrIn: this.state.hrIn ? 'si' : 'no',
+      clRef: this.clRef, hrRef: this.hrRef, finRef: this.finRef, hdRef: this.hdRef, ceRef: this.ceRef, ceIn: this.state.ceIn ? 'si' : 'no', hrIn: this.state.hrIn ? 'si' : 'no',
       clTrackRef: this.clTrackRef, clProgRef: this.clProgRef, clSl0: this.clSl[0], clSl1: this.clSl[1], clSl2: this.clSl[2],
       ...(() => { const A = this.state.clA || 0, v = {};
         [0, 1, 2].forEach(i => { v['clSel' + i] = i === A ? 'true' : 'false'; v['clOn' + i] = i === A ? 'si' : 'no'; v['clGo' + i] = () => this.goCl(i); });
@@ -733,7 +809,7 @@ class Component extends DCLogic {
         ['Observar', 'Implementamos estrategias de observabilidad 360° con logs, métricas y trazas que permiten anticipar incidentes, optimizar costos en tiempo real y tomar decisiones basadas en datos sobre el comportamiento real de la operación.', 'assets/devops/fl-observar.jpg']
       ].map(([t, p, img], i) => { const A = this.state.flA || 0, F = [[28, 22, 50, 50], [38, 20, 44, 44], [8, 17, 58, 46]][i]; return { t, p, img, fo: '--l:' + F[0] + '%;--t:' + F[1] + '%;--w:' + F[2] + '%;--h:' + F[3] + '%', tid: 'fl-tab-' + i, on: i === A ? 'si' : 'no', sel: i === A ? 'true' : 'false', bar: this.flBars[i], go: () => { const el = this.flRef.current; if (el && window.innerWidth > 900 && !this.RM) { const top = el.getBoundingClientRect().top - (el._ty || 0) + window.scrollY, span = el.offsetHeight - window.innerHeight; window.scrollTo({ top: top + span * ((i + .08) / 3), behavior: 'smooth' }); return; } this.flT = performance.now(); this.flP = 0; this.setState({ flA: i }); } }; }),
       wide: w >= 980, ctaDisp: w >= 560 ? 'inline-flex' : 'none',
-      nav: [['Soluciones', '#'], ['Casos de éxito', '#'], ['Metodología', '#'], ['Nosotros', '#'], ['Confianza', '#']].map(([t, href]) => ({ t, href }))
+      nav: [['Soluciones', '#'], ['Casos de éxito', '#'], ['Metodología', '#'], ['Nosotros', 'Nosotros.dc.html'], ['Confianza', '#']].map(([t, href]) => ({ t, href }))
     };
   }
 }

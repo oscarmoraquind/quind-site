@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="b45bd0d5-9653-433b-88d0-7ab53b62718c"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data, IA &amp; Analytics · Quind</title>
-<meta name="robots" content="noindex, nofollow">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -515,7 +514,7 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <header style="position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 7vw;background:{{ navBg }};transition:background .35s cubic-bezier(.2,.8,.2,1);">
-    <a href="./" aria-label="Quind, ir al inicio" style="display:block;flex:none;">
+    <a href="Home%20QUIND.dc.html" aria-label="Quind, ir al inicio" style="display:block;flex:none;">
       <img src="assets/quind-logo-blanco.png" alt="Quind" style="display:block;height:36px;width:auto;filter:invert(1);">
     </a>
     <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
@@ -737,7 +736,7 @@ a{color:inherit;text-decoration:none}
       <div style="display:flex;flex-direction:column;padding:clamp(18px,3.2vh,30px) 0 clamp(18px,3.2vh,30px) clamp(20px,3vw,48px);" class="ft__c">
         <p style="display:flex;align-items:baseline;gap:12px;margin:0 0 clamp(12px,2vh,18px);"><span style="font-weight:500;font-size:15px;letter-spacing:-.02em;color:#fff;">Nosotros</span></p>
         <nav aria-label="Nosotros" style="display:flex;flex-direction:column;gap:8px;">
-          <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Nosotros</a>
+          <a href="Nosotros.dc.html" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Nosotros</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Casos de éxito</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Industrias</a>
           <a href="#" style="display:flex;align-items:center;gap:10px;width:max-content;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82);transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:translateX(6px)">Contacto</a>
@@ -1316,7 +1315,7 @@ class Component extends DCLogic {
       heroIn: on ? 'si' : 'no', heroB: this.state.heroB ? 'si' : 'no',
       wide: w >= 980, ctaDisp: w >= 560 ? 'inline-flex' : 'none',
       navBg: '#FFFFFF',
-      nav: [['Soluciones', '#'], ['Casos de éxito', '#'], ['Metodología', '#'], ['Nosotros', '#'], ['Confianza', '#']].map(([t, href]) => ({ t, href })),
+      nav: [['Soluciones', '#'], ['Casos de éxito', '#'], ['Metodología', '#'], ['Nosotros', 'Nosotros.dc.html'], ['Confianza', '#']].map(([t, href]) => ({ t, href })),
       g: wide ? { l: '9.5vw', r: '46vw', t: '17%', b: '8%', lt: '17%', rd: 'block' } : { l: '6vw', r: '6vw', t: '16%', b: '6%', lt: '16%', rd: 'block' },
       words: titulo.split(' ').map((x, i) => ({ w: x, d: (.15 + i * .045).toFixed(2) + 's' }))
     };
